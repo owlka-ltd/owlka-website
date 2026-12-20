@@ -14,6 +14,7 @@ import {
   PQ_MIN_IPHONE_VERSION,
   PQ_VERSIONS_CONFIRMED,
   PQ_IPHONE_ON_APP_STORE,
+  PQ_DESKTOP_RELEASED,
 } from "@/lib/flags";
 
 // A placeholder or unconfirmed version must never reach the live page.
@@ -142,7 +143,7 @@ const ALL_SECTIONS: Section[] = [
     title: "Post-quantum encryption",
     live: PQ_SHOW,
     intro:
-      `We have upgraded our encryption. We have released Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac and Windows, which includes post-quantum encryption. Owlka for iPhone ${PQ_MIN_IPHONE_VERSION}, which completes it on your phone, ${PQ_IPHONE_ON_APP_STORE ? "is now on the App Store" : "is with Apple for review and will arrive through the App Store"}. Once your computer and your iPhone, on iOS 26 or later, are both updated, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
+      `We have upgraded our encryption. ${PQ_DESKTOP_RELEASED ? "We have released" : "Today we are releasing"} Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac, which switches on post-quantum encryption. Owlka for iPhone ${PQ_MIN_IPHONE_VERSION}, which completes it on your phone, ${PQ_IPHONE_ON_APP_STORE ? "is now on the App Store" : "is with Apple for review and will arrive through the App Store"}. Once your Mac and your iPhone, on iOS 26 or later, are both updated, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
     rows: [
       {
         label: "Two locks on every upgraded message",
@@ -162,7 +163,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "Where it works",
         value:
-          `Owlka for Mac and Windows ${PQ_MIN_DESKTOP_VERSION} or later, paired with Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later on iOS 26 or later. Both devices in a pair need these versions; until they have them, that pair keeps the standard encryption above, as do iPhones on older iOS versions and other phones. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
+          `Owlka for Mac ${PQ_MIN_DESKTOP_VERSION} or later, paired with Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later on iOS 26 or later. Both devices in a pair need these versions; until they have them, that pair keeps the standard encryption above, as do iPhones on older iOS versions. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
       },
     ],
   },

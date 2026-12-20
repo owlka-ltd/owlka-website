@@ -98,16 +98,22 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // confidentiality of message contents (X-Wing: X25519 + ML-KEM-768) with
 // CLASSICAL authentication. Never claim post-quantum authentication.
 export const PQ_E2E_LIVE: boolean = true;
-// The minimum versions that carry post-quantum encryption ON for customers.
-// They MUST be versions actually live when this merges: the desktop feed
-// download.owlka.com/{mac,windows}/latest.json, and the iTunes lookup on
-// com.owlkaltd.app. The build fails while PQ_E2E_LIVE is true unless
-// PQ_VERSIONS_CONFIRMED is true and neither version contains "TBD".
+// The versions the post-quantum announcement names.
+// PQ_MIN_DESKTOP_VERSION must be LIVE on BOTH download.owlka.com/mac/latest.json
+// and windows/latest.json before PQ_VERSIONS_CONFIRMED is set to true.
+// PQ_MIN_IPHONE_VERSION only needs to be SUBMITTED to Apple (1.0.4 build 267
+// is WAITING_FOR_REVIEW as of 2026-12-20); the page says it is with Apple for
+// review until PQ_IPHONE_ON_APP_STORE is true.
+// Outside Vercel preview builds, the build fails while PQ_E2E_LIVE is true
+// unless PQ_VERSIONS_CONFIRMED is true and neither version contains "TBD".
+// Vercel previews build with the section hidden instead.
 export const PQ_MIN_DESKTOP_VERSION: string = "0.1.246";
 export const PQ_MIN_IPHONE_VERSION: string = "1.0.4";
-// Set to true only after checking both versions above against the live
-// feed and the App Store on the merge day.
+// Set to true only after checking the desktop version is live on both feeds.
 export const PQ_VERSIONS_CONFIRMED: boolean = false;
+// Flip when an iTunes lookup on com.owlkaltd.app returns PQ_MIN_IPHONE_VERSION
+// or later; the page then says the iPhone app is on the App Store.
+export const PQ_IPHONE_ON_APP_STORE: boolean = false;
 // LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
 // Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when
 // download.owlka.com/mac/latest.json AND windows/latest.json say 0.1.243+.

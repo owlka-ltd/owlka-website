@@ -133,7 +133,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "What it does not protect against",
         value:
-          "If someone steals a device's key, they can read the messages sealed to it, and erasing the key later does not undo that. A phone paired by typing a code, rather than scanning the QR code, gets post-quantum secrecy but not post-quantum proof of who sent each message. The relay still cannot read or forge messages, but it could delay or drop them.",
+          "It keeps the contents of messages secret. Proving who sent each message still uses today's standard methods, not post-quantum ones. If someone steals a device's key, they can read the messages sealed to it, and erasing the key later does not undo that. The relay still cannot read or forge messages, but it could delay or drop them.",
       },
       {
         label: "Where it works",

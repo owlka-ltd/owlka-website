@@ -525,9 +525,10 @@ export default function PrivacyPage() {
               ships later, state its real period and cite the file.
 
               Also corrected: account deletion is immediate in the live
-              database but off-box snapshots are kept ~28 days
-              (scripts/backup/hetzner-snapshot.sh), so "immediately and
-              permanently" was not accurate on its own.
+              database but off-box snapshots are kept up to 30 days
+              (scripts/backup/hetzner-snapshot.sh: 48 h of 6-hourly, then one a
+              day to DAILY_DAYS=30; re-checked 2026-12-20, it was ~28 here), so
+              "immediately and permanently" was not accurate on its own.
             */}
             <section>
               <h2 className="text-2xl font-semibold mb-4">
@@ -546,9 +547,9 @@ export default function PrivacyPage() {
                   working, and we do not currently delete dormant accounts on a
                   schedule. Delete your account and it is removed from our live
                   database straight away. We also take encrypted backups of that
-                  database and keep them for about 28 days, so a deleted account
-                  can persist in a backup for up to that long before the backup
-                  itself expires.
+                  database and keep them for up to about 30 days, so a deleted
+                  account can persist in a backup for up to that long before the
+                  backup itself expires.
                 </li>
                 <li>
                   <strong>Device pairing identifiers: until you unpair or delete

@@ -10,7 +10,19 @@ import {
   LEDGER_AT_REST_LIVE,
   MAC_TOOLS_V2_LIVE,
   PQ_E2E_LIVE,
+  PQ_MIN_DESKTOP_VERSION,
+  PQ_MIN_IPHONE_VERSION,
 } from "@/lib/flags";
+
+// A placeholder version must never reach the live page.
+if (
+  PQ_E2E_LIVE &&
+  [PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v))
+) {
+  throw new Error(
+    "PQ_E2E_LIVE is true but a post-quantum minimum version is still a placeholder (src/lib/flags.ts).",
+  );
+}
 
 // Bump to the merge day when this ships.
 const LAST_UPDATED = "2026-12-20";
@@ -118,12 +130,12 @@ const ALL_SECTIONS: Section[] = [
     title: "Post-quantum encryption",
     live: PQ_E2E_LIVE,
     intro:
-      "Someone could record encrypted traffic today and wait for a quantum computer able to break it. Owlka now seals messages between your phone and your computer in a way designed to resist that.",
+      `We have upgraded our encryption. Everyone on Owlka for Mac and Windows ${PQ_MIN_DESKTOP_VERSION} or later, with Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later, now has post-quantum encryption of their messages. Someone could record encrypted traffic today and wait for a quantum computer able to break it. This is designed so that a recording made today stays unreadable even then.`,
     rows: [
       {
         label: "Two locks on every message",
         value:
-          "Each message is sealed with X-Wing, which combines today's X25519 with the post-quantum ML-KEM-768, using the HPKE standard (RFC 9180) and AES-256-GCM. Reading a recorded message would mean breaking both.",
+          "The contents of each message are sealed with X-Wing, a hybrid that combines today's X25519 with the post-quantum ML-KEM-768, using the HPKE standard (RFC 9180) and AES-256-GCM. Reading a recorded message would mean breaking both, so a quantum computer that breaks X25519 is not enough on its own.",
       },
       {
         label: "A fresh key for every message",
@@ -138,7 +150,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "Where it works",
         value:
-          "The desktop app from version 0.1.243, the Android app, and the iPhone app on iOS 26 or later. iPhones on older iOS versions keep the standard encryption above. While a pair upgrades, messages in the older format are still accepted for up to 31 days.",
+          `Owlka for Mac and Windows ${PQ_MIN_DESKTOP_VERSION} or later, paired with Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later on iOS 26 or later. Both devices in a pair need these versions; until they have them, that pair keeps the standard encryption above, as do iPhones on older iOS versions and other phones. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
       },
     ],
   },

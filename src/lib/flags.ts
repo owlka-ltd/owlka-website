@@ -102,7 +102,14 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // trial, and the iPhone side is TestFlight only. Stays false. Where it is on it
 // is mode 0: post-quantum confidentiality, CLASSICAL authentication. Never
 // claim post-quantum authentication.
-export const PQ_E2E_LIVE: boolean = false;
+export const PQ_E2E_LIVE: boolean = true;
+// The minimum versions that carry post-quantum encryption ON for customers.
+// The /security page names these. They MUST be the versions actually live
+// (desktop feed download.owlka.com/{mac,windows}/latest.json, and the iTunes
+// lookup on com.owlkaltd.app) at the moment this merges. A placeholder
+// containing "TBD" fails the build while PQ_E2E_LIVE is true.
+export const PQ_MIN_DESKTOP_VERSION: string = "0.1.246";
+export const PQ_MIN_IPHONE_VERSION: string = "TBD";
 // LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
 // Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when
 // download.owlka.com/mac/latest.json AND windows/latest.json say 0.1.243+.

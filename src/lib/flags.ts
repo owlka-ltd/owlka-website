@@ -97,19 +97,23 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // build, and the App Store iPhone build), and that row's version numbers must
 // be re-derived on the day (wiring #1250 shipped in 0.1.241, rev 3.8 #1269 in
 // 0.1.243).
-// Re-checked 2026-12-20: still OFF for customers. Desktop 0.1.245 carries the
-// Mac side but default off; it is on only on the founder's own devices as a
-// trial, and the iPhone side is TestFlight only. Stays false. Where it is on it
-// is mode 0: post-quantum confidentiality, CLASSICAL authentication. Never
-// claim post-quantum authentication.
+// 2026-12-20: the owner decided to switch post-quantum on for all customers,
+// so this branch flips the flag. It goes live ONLY with the exact minimum
+// versions below, confirmed live on the day, and PQ_VERSIONS_CONFIRMED set to
+// true in the same change. What is on is mode 0: post-quantum HYBRID
+// confidentiality of message contents (X-Wing: X25519 + ML-KEM-768) with
+// CLASSICAL authentication. Never claim post-quantum authentication.
 export const PQ_E2E_LIVE: boolean = true;
 // The minimum versions that carry post-quantum encryption ON for customers.
-// The /security page names these. They MUST be the versions actually live
-// (desktop feed download.owlka.com/{mac,windows}/latest.json, and the iTunes
-// lookup on com.owlkaltd.app) at the moment this merges. A placeholder
-// containing "TBD" fails the build while PQ_E2E_LIVE is true.
+// They MUST be versions actually live when this merges: the desktop feed
+// download.owlka.com/{mac,windows}/latest.json, and the iTunes lookup on
+// com.owlkaltd.app. The build fails while PQ_E2E_LIVE is true unless
+// PQ_VERSIONS_CONFIRMED is true and neither version contains "TBD".
 export const PQ_MIN_DESKTOP_VERSION: string = "0.1.246";
 export const PQ_MIN_IPHONE_VERSION: string = "TBD";
+// Set to true only after checking both versions above against the live
+// feed and the App Store on the merge day.
+export const PQ_VERSIONS_CONFIRMED: boolean = false;
 // LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
 // Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when
 // download.owlka.com/mac/latest.json AND windows/latest.json say 0.1.243+.

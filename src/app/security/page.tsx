@@ -12,15 +12,17 @@ import {
   PQ_E2E_LIVE,
   PQ_MIN_DESKTOP_VERSION,
   PQ_MIN_IPHONE_VERSION,
+  PQ_VERSIONS_CONFIRMED,
 } from "@/lib/flags";
 
 // A placeholder version must never reach the live page.
 if (
   PQ_E2E_LIVE &&
-  [PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v))
+  (!PQ_VERSIONS_CONFIRMED ||
+    [PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v)))
 ) {
   throw new Error(
-    "PQ_E2E_LIVE is true but a post-quantum minimum version is still a placeholder (src/lib/flags.ts).",
+    "PQ_E2E_LIVE is true but the post-quantum minimum versions are not confirmed live (src/lib/flags.ts).",
   );
 }
 
@@ -130,7 +132,7 @@ const ALL_SECTIONS: Section[] = [
     title: "Post-quantum encryption",
     live: PQ_E2E_LIVE,
     intro:
-      `We have upgraded our encryption. Everyone on Owlka for Mac and Windows ${PQ_MIN_DESKTOP_VERSION} or later, with Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later, now has post-quantum encryption of their messages. Someone could record encrypted traffic today and wait for a quantum computer able to break it. This is designed so that a recording made today stays unreadable even then.`,
+      `We have upgraded our encryption. If your computer runs Owlka for Mac or Windows ${PQ_MIN_DESKTOP_VERSION} or later, and your iPhone runs Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later on iOS 26 or later, the contents of your messages are now sealed with post-quantum encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. Message contents are now sealed with a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade. Other pairs keep the standard encryption.`,
     rows: [
       {
         label: "Two locks on every message",

@@ -83,3 +83,38 @@ export const IOS_APP_STORE_URL: string | null =
 export const ANDROID_PLAY_STORE_AVAILABLE: boolean = true;
 export const ANDROID_PLAY_STORE_URL: string | null =
   "https://play.google.com/store/apps/details?id=com.owlka.app";
+
+// Security-page gates (2026-12-20). Each one hides a /security row or section
+// that describes something built but NOT yet live for customers. Flip a flag
+// to true only after checking the live state named beside it; never before.
+//
+// PQ_E2E_LIVE: the post-quantum section. Flip only when the `e2e_s1` flag is
+// ON for customers (spec owlka-docs designs/PQ_STAGE1_SEALED_ENVELOPE.md §10:
+// Tim's devices, a soak, then Tim's go). As of 2026-12-20 it is default OFF on
+// desktop, iOS and Android, so this section must stay hidden. ALSO before
+// flipping: the builds that carry Stage 1 must be RELEASED (desktop feed at or
+// above the version the "Where it works" row names, the Play Store Android
+// build, and the App Store iPhone build), and that row's version numbers must
+// be re-derived on the day (wiring #1250 shipped in 0.1.241, rev 3.8 #1269 in
+// 0.1.243).
+// Re-checked 2026-12-20: still OFF for customers. Desktop 0.1.245 carries the
+// Mac side but default off; it is on only on the founder's own devices as a
+// trial, and the iPhone side is TestFlight only. Stays false. Where it is on it
+// is mode 0: post-quantum confidentiality, CLASSICAL authentication. Never
+// claim post-quantum authentication.
+export const PQ_E2E_LIVE: boolean = false;
+// LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
+// Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when
+// download.owlka.com/mac/latest.json AND windows/latest.json say 0.1.243+.
+// FLIPPED 2026-12-20: both feeds say 0.1.245 (bump 3814d339, which has #1265
+// a8658c10 as an ancestor).
+export const LEDGER_AT_REST_LIVE: boolean = true;
+// MAC_TOOLS_V2_LIVE: "opening a bank website asks you first". Ships in desktop
+// 0.1.244 (owlka-desktop #1273, #1275). Flip when the feed says 0.1.244+.
+// FLIPPED 2026-12-20: both feeds say 0.1.245 (3814d339 contains a99e4676 and
+// 70e12ed9).
+export const MAC_TOOLS_V2_LIVE: boolean = true;
+// IOS_APP_LOCK_ON_APP_STORE: the Face ID app lock (iOS #800) is in TestFlight
+// build 1.0.4 (265) only. While false the page says so. Flip when an iTunes
+// lookup on com.owlkaltd.app returns 1.0.4 or later.
+export const IOS_APP_LOCK_ON_APP_STORE: boolean = false;

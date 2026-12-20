@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Owlka handles your data. Plain English. Last updated 2026-10-20.",
+    "How Owlka handles your data. Plain English. Last updated 2026-12-20.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
               Privacy Policy
             </h1>
-            <p className="mt-4 text-sm text-muted">Last updated 2026-10-20</p>
+            <p className="mt-4 text-sm text-muted">Last updated 2026-12-20</p>
           </header>
 
           <div className="prose prose-neutral max-w-none text-text/85 leading-relaxed space-y-8">
@@ -80,12 +80,11 @@ export default function PrivacyPage() {
                   sold or shared for marketing.
                 </li>
                 <li>
-                  <strong>Device identifiers for pairing.</strong> When you
-                  pair your phone with a desktop, Owlka generates a random
-                  identifier for each device and a public key for each pairing.
-                  We use these to route encrypted packets to the right device.
-                  They are random, reset if you re-pair or reinstall, and are
-                  not derived from your name or your Apple ID.
+                  <strong>Device identifiers for pairing.</strong> When Owlka is
+                  set up on a device, it makes a random identifier and a public
+                  key for that device. We use these to route encrypted packets
+                  to the right device. They are random and are not derived from
+                  your name or your Apple ID.
                 </li>
                 <li>
                   <strong>Usage analytics. On by default, in every version of
@@ -155,8 +154,8 @@ export default function PrivacyPage() {
                   sealed packets. Message contents, file contents, tool
                   arguments, and tool output are end-to-end encrypted and never
                   visible to us. What we record is: the public-key identifiers
-                  of the devices currently connecting (the per-pair keys you
-                  generated when you paired, never your name or your Apple ID),
+                  of the devices currently connecting (keys each device made for
+                  itself when Owlka was set up, never your name or your Apple ID),
                   the IP address of each connection, the byte size of each
                   sealed packet, and the timing of packets. We use this for
                   service reliability, load measurement, and abuse detection.
@@ -474,9 +473,10 @@ export default function PrivacyPage() {
                   delivers our push notifications.
                 </li>
                 <li>
-                  <strong>Cloudflare.</strong> Cloudflare fronts the encrypted
-                  relay. It sees connection metadata such as IP addresses and
-                  timing, plus sealed bytes it cannot decrypt.
+                  <strong>Cloudflare.</strong> Cloudflare serves our download host,
+                  download.owlka.com, which your desktop checks for updates. It
+                  sees the IP address and timing of those downloads. It is not
+                  in front of the relay.
                 </li>
                 <li>
                   <strong>Our relay host, Hetzner.</strong> A single small
@@ -525,9 +525,10 @@ export default function PrivacyPage() {
               ships later, state its real period and cite the file.
 
               Also corrected: account deletion is immediate in the live
-              database but off-box snapshots are kept ~28 days
-              (scripts/backup/hetzner-snapshot.sh), so "immediately and
-              permanently" was not accurate on its own.
+              database but off-box snapshots are kept up to 30 days
+              (scripts/backup/hetzner-snapshot.sh: 48 h of 6-hourly, then one a
+              day to DAILY_DAYS=30; re-checked 2026-12-20, it was ~28 here), so
+              "immediately and permanently" was not accurate on its own.
             */}
             <section>
               <h2 className="text-2xl font-semibold mb-4">
@@ -546,9 +547,9 @@ export default function PrivacyPage() {
                   working, and we do not currently delete dormant accounts on a
                   schedule. Delete your account and it is removed from our live
                   database straight away. We also take encrypted backups of that
-                  database and keep them for about 28 days, so a deleted account
-                  can persist in a backup for up to that long before the backup
-                  itself expires.
+                  database and keep them for up to about 30 days, so a deleted
+                  account can persist in a backup for up to that long before the
+                  backup itself expires.
                 </li>
                 <li>
                   <strong>Device pairing identifiers: until you unpair or delete
@@ -615,9 +616,9 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 mt-3">
                 <li>
-                  <strong>Cloudflare</strong> fronts the relay from whichever of
-                  its locations is nearest to you, so it may see your IP address
-                  and sealed bytes outside the UK and EEA.
+                  <strong>Cloudflare</strong> serves our download host from
+                  whichever of its locations is nearest to you, so it may see
+                  your IP address outside the UK and EEA.
                 </li>
                 <li>
                   <strong>Apple</strong> operates Sign in with Apple and the push

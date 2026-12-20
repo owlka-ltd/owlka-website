@@ -4,7 +4,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const LAST_UPDATED = "2026-07-03";
+const LAST_UPDATED = "2026-12-20";
 
 export const metadata: Metadata = {
   title: "AI Use",
@@ -43,7 +43,7 @@ const SECTIONS: Section[] = [
     id: "what-it-is",
     title: "What Owlka is",
     intro:
-      "Owlka pairs your iPhone with your own computer so you can drive Claude Code from the sofa. The replies you see in the app are written by Claude, running on your computer under your own Anthropic login. Owlka is the screen and the keyboard; Claude does the thinking and the work.",
+      "Owlka pairs your phone (iPhone or Android) with your own computer so you can drive Claude Code from the sofa. The replies you see in the app are written by Claude, running on your computer under your own Anthropic login. Owlka is the screen and the keyboard; Claude does the thinking and the work.",
     rows: [
       {
         label: "Claude writes the replies",
@@ -140,7 +140,7 @@ const SECTIONS: Section[] = [
       {
         label: "End-to-end encrypted",
         value:
-          "Messages between your phone and your computer are encrypted on the sending device before they leave it. Our relay forwards sealed packets and cannot read them. We do not hold the keys.",
+          "Messages between your phone and your computer are encrypted on the sending device before they leave it. Our relay forwards sealed packets and cannot read them, apart from the short approval notification described on the security page. We do not hold the keys.",
       },
       {
         label: "No training on your work",

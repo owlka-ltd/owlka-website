@@ -80,7 +80,7 @@ const ALL_SECTIONS: Section[] = [
     id: "shape",
     title: "The shape of the product",
     intro:
-      "Owlka is a desktop app for Mac and Windows plus an iPhone app. The desktop app does the real work; the iPhone app is the front seat. The two talk to each other through an encrypted relay that we operate but cannot read.",
+      "Owlka is a desktop app for Mac and Windows plus a phone app for iPhone and Android. The desktop app does the real work; the phone app is the front seat. The two talk to each other through an encrypted relay that we operate but cannot read.",
     rows: [
       {
         label: "Your code stays on your desktop",
@@ -329,7 +329,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "Removing a phone",
         value:
-          "Unpairing a phone from the desktop app invalidates that phone's key. After that, sealed packets from the unpaired phone are refused.",
+          "Unpairing a phone in the desktop app removes it from that computer. After that, that computer refuses sealed packets from it.",
       },
     ],
   },

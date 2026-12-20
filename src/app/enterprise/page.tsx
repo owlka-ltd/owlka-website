@@ -3,8 +3,75 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  PQ_DESKTOP_RELEASED,
+  PQ_E2E_LIVE,
+  PQ_IPHONE_ON_APP_STORE,
+  PQ_MIN_DESKTOP_VERSION,
+  PQ_MIN_IPHONE_VERSION,
+  PQ_VERSIONS_CONFIRMED,
+  IOS_APP_LOCK_ON_APP_STORE,
+  LEDGER_AT_REST_LIVE,
+  MAC_TOOLS_V2_LIVE,
+} from "@/lib/flags";
 
-const LAST_UPDATED = "2026-06-30";
+const LAST_UPDATED = "2026-12-20";
+
+// Same gate as /security: the post-quantum line shows only when that page's
+// post-quantum section does. Keep the wording here in step with /security.
+const PQ_SHOW =
+  PQ_E2E_LIVE &&
+  PQ_VERSIONS_CONFIRMED &&
+  ![PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v));
+
+// A short summary for an infosec reviewer. Every row restates something
+// /security already says; that page is the source of truth.
+const SECURITY_SUMMARY: { label: string; value: string }[] = [
+  {
+    label: "Messages are end-to-end encrypted",
+    value:
+      "Messages are sealed on the sending device and opened only on the paired device (Curve25519 key agreement, ChaCha20-Poly1305). The relay, a proxy and Owlka cannot read them. They can see metadata: which devices talked, when, and how much.",
+  },
+  ...(PQ_SHOW
+    ? [
+        {
+          label: "Post-quantum encryption",
+          value: `${PQ_DESKTOP_RELEASED ? "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " has been released" : "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " is being released today"}, switching on post-quantum encryption. Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} ${PQ_IPHONE_ON_APP_STORE ? "is on the App Store" : "is with Apple for review"}. Once a Mac and an iPhone on iOS 26 or later both have these versions, message contents between them are sealed with a hybrid of X25519 and ML-KEM-768. Proving who sent a message still uses today's standard methods, not post-quantum ones. Other pairs use the standard encryption above.`,
+        },
+      ]
+    : []),
+  {
+    label: "One thing is not end-to-end sealed",
+    value:
+      "When Owlka holds an action for approval, the short notification sent to the phone (a headline, the reason, and sometimes the command itself) crosses the relay unsealed, because a push notification has to be readable to be delivered.",
+  },
+  {
+    label: "Sensitive actions ask first",
+    value: MAC_TOOLS_V2_LIVE
+      ? "If Claude tries to read a saved password from the Mac's Keychain, browser passwords or cookies, text messages or a private key file, or to open a bank, broker or payment website in a browser it controls, Owlka asks the user first, in assisted and full auto modes. If it cannot ask, a secret read is refused. These checks catch the usual ways of doing these things, not every conceivable one."
+      : "If Claude tries to read a saved password from the Mac's Keychain, browser passwords or cookies, text messages or a private key file, Owlka asks the user first, in assisted and full auto modes. If it cannot ask, the read is refused. These checks catch the usual ways of doing these things, not every conceivable one.",
+  },
+  ...(LEDGER_AT_REST_LIVE
+    ? [
+        {
+          label: "Waiting messages are encrypted",
+          value:
+            "A message waiting on the computer to be delivered is stored encrypted, with the key in the computer's own password store. If that store cannot be reached, the message is kept readable rather than lost, and encrypted as soon as it can be.",
+        },
+      ]
+    : []),
+  {
+    label: "The relay server",
+    value:
+      "Day-to-day logging in to manage the server works only over a private network, the tools that read diagnostic reports cannot be reached from the internet, and the relay runs under its own restricted account. We do not yet hold SOC 2 or ISO 27001.",
+  },
+  {
+    label: "The phone",
+    value: IOS_APP_LOCK_ON_APP_STORE
+      ? "Pairing keys stay in the iPhone Keychain on that phone only. The app can be locked with Face ID or the passcode."
+      : "Pairing keys stay in the iPhone Keychain on that phone only. A Face ID app lock is in testing and not yet in the App Store version.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Network requirements for IT teams",
@@ -104,9 +171,10 @@ Only if we use voice:
   api.elevenlabs.io             TCP 443   HTTPS, speech transcription. Block it and voice is simply unavailable
 
 All traffic is on port 443 over HTTPS/WebSocket. TLS inspection can stay enabled:
-Owlka's message content is end-to-end encrypted at the application layer, so the
-proxy can terminate transport TLS but cannot read message content. The domains
-just need to be reachable, with WebSocket allowed on relay.owlka.com.`;
+Owlka's message content is end-to-end encrypted at the application layer, so a
+proxy that terminates transport TLS cannot read messages. It can read the short
+approval notification text, which is not end-to-end sealed. The domains just
+need to be reachable, with WebSocket allowed on relay.owlka.com.`;
 
 export default function EnterprisePage() {
   return (
@@ -139,8 +207,10 @@ export default function EnterprisePage() {
               What to allow-list
             </h2>
             <p className="mt-3 text-muted leading-relaxed">
-              Allow these three domains outbound on TCP port 443. Owlka makes
-              no other outbound connections of its own. The only special
+              Allow these domains outbound on TCP port 443. Owlka itself
+              contacts nothing else. If someone connects another service, such
+              as Google or Slack, the desktop app also talks to that service
+              directly. The only special
               requirement is that <code className="text-text">relay.owlka.com</code>{" "}
               be allowed to open and hold a WebSocket connection.
             </p>
@@ -187,7 +257,11 @@ export default function EnterprisePage() {
               app is end-to-end encrypted at the application layer, on top of
               the transport TLS your proxy terminates. So a proxy can decrypt
               and inspect the transport TLS as usual, but it still cannot read
-              the message content inside. You do not need to add an inspection
+              the message content inside. One exception: when Owlka holds an
+              action for approval, the short notification text (a headline, the
+              reason, and sometimes the command itself) is sent to our relay
+              without the end-to-end seal, so a proxy that opens TLS can read
+              that text. You do not need to add an inspection
               bypass for Owlka. The domains simply need to be reachable, and the
               WebSocket upgrade on <code className="text-text">relay.owlka.com</code>{" "}
               needs to be allowed rather than stripped.
@@ -201,10 +275,10 @@ export default function EnterprisePage() {
             <p className="mt-3 text-muted leading-relaxed">
               Owlka&rsquo;s relay is a blind router. Messages are sealed on the
               sending device and only opened on the paired device that holds the
-              key, so the relay, your proxy, and Owlka itself all move the same
-              opaque bytes and none of them can read the conversation. Allowing
-              these domains exposes no message content to anyone in the middle.
-              For the full cryptographic detail, see the{" "}
+              key, so the relay, your proxy, and Owlka itself cannot read the
+              conversation. They can see metadata (which devices talked, when,
+              and how much) and the short approval notification text, which is
+              not end-to-end sealed. For the full cryptographic detail, see the{" "}
               <Link
                 href="/security"
                 className="underline hover:text-text transition-colors"
@@ -213,6 +287,38 @@ export default function EnterprisePage() {
               </Link>
               .
             </p>
+          </section>
+
+          <section id="security-summary" className="mb-14 scroll-mt-16">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              For your security team
+            </h2>
+            <p className="mt-3 text-muted leading-relaxed">
+              A short summary of what Owlka protects and what it does not. The
+              full detail is on the{" "}
+              <Link
+                href="/security"
+                className="underline hover:text-text transition-colors"
+              >
+                security page
+              </Link>
+              .
+            </p>
+            <dl className="mt-6 rounded-[18px] border border-border bg-surface">
+              {SECURITY_SUMMARY.map((row, i) => (
+                <div
+                  key={row.label}
+                  className={`grid gap-2 p-6 sm:grid-cols-[16rem_1fr] sm:gap-8 ${
+                    i > 0 ? "border-t border-border" : ""
+                  }`}
+                >
+                  <dt className="min-w-0 font-medium">{row.label}</dt>
+                  <dd className="min-w-0 text-muted leading-relaxed break-words">
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </section>
 
           <section id="copy-paste" className="mb-14 scroll-mt-16">

@@ -6,7 +6,7 @@ import { PromoVideoFigure } from "@/components/PromoVideo";
 import { PROMO_CARDS, PROMO_CONTROL } from "@/lib/media";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const LAST_UPDATED = "2026-05-29";
+const LAST_UPDATED = "2026-12-20";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -78,7 +78,7 @@ const SECTIONS: Section[] = [
     id: "three-pieces",
     title: "Three pieces, one conversation",
     intro:
-      "Owlka is a desktop app and an iPhone app. The desktop does the real work; the phone is the front seat. The two talk through an encrypted middleman we run but cannot read.",
+      "Owlka is a desktop app and a phone app for iPhone or Android. The desktop does the real work; the phone is the front seat. The two talk through an encrypted middleman we run but cannot read.",
     rows: [
       {
         label: "Your Claude, on your computer",
@@ -111,7 +111,7 @@ const SECTIONS: Section[] = [
       {
         label: "The relay sees scrambled bytes",
         value:
-          "The relay carries sealed packets back and forth. It can see that your phone and computer talked, when, and roughly how much data they exchanged. It cannot see what they said. There is no Owlka-side key that would let it.",
+          "The relay carries sealed packets back and forth. It can see that your phone and computer talked, when, and roughly how much data they exchanged. It cannot see what they said. There is no Owlka-side key that would let it. The one exception is the short approval notification sent to your phone, which crosses the relay unsealed so it can be delivered; the security page explains it.",
       },
       {
         label: "Keys are handed over at pairing",

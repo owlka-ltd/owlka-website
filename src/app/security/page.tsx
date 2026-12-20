@@ -10,7 +10,32 @@ import {
   LEDGER_AT_REST_LIVE,
   MAC_TOOLS_V2_LIVE,
   PQ_E2E_LIVE,
+  PQ_MIN_DESKTOP_VERSION,
+  PQ_MIN_IPHONE_VERSION,
+  PQ_VERSIONS_CONFIRMED,
+  PQ_IPHONE_ON_APP_STORE,
+  PQ_DESKTOP_RELEASED,
 } from "@/lib/flags";
+
+// A placeholder or unconfirmed version must never reach the live page.
+// Production builds (VERCEL_ENV=production) and every non-Vercel build (local,
+// CI) FAIL while the versions are unconfirmed. Vercel preview/development
+// builds succeed with the post-quantum section hidden, so a held branch does
+// not email "Preview deployment failed".
+const PQ_CONFIRMED =
+  PQ_VERSIONS_CONFIRMED &&
+  ![PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v));
+const IS_VERCEL_PREVIEW =
+  process.env.VERCEL_ENV === "preview" ||
+  process.env.VERCEL_ENV === "development";
+if (PQ_E2E_LIVE && !PQ_CONFIRMED && !IS_VERCEL_PREVIEW) {
+  throw new Error(
+    "PQ_E2E_LIVE is true but the post-quantum minimum versions are not confirmed live (src/lib/flags.ts).",
+  );
+}
+// Rendered only when confirmed; in a preview with unconfirmed versions the
+// section and its intro sentence stay off.
+const PQ_SHOW = PQ_E2E_LIVE && PQ_CONFIRMED;
 
 // Bump to the merge day when this ships.
 const LAST_UPDATED = "2026-12-20";
@@ -82,8 +107,8 @@ const ALL_SECTIONS: Section[] = [
   {
     id: "crypto",
     title: "End-to-end encryption, in detail",
-    intro: PQ_E2E_LIVE
-      ? "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below. This is the standard scheme; on devices that support it, the post-quantum layer described in the next section is used instead."
+    intro: PQ_SHOW
+      ? "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below. This is the standard scheme; when both devices in a pair have the updated apps, the post-quantum layer described in the next section is used instead."
       : "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below.",
     rows: [
       {
@@ -116,19 +141,19 @@ const ALL_SECTIONS: Section[] = [
   {
     id: "post-quantum",
     title: "Post-quantum encryption",
-    live: PQ_E2E_LIVE,
+    live: PQ_SHOW,
     intro:
-      "Someone could record encrypted traffic today and wait for a quantum computer able to break it. Owlka now seals messages between your phone and your computer in a way designed to resist that.",
+      `We have upgraded our encryption. ${PQ_DESKTOP_RELEASED ? "We have released" : "Today we are releasing"} Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac, which switches on post-quantum encryption. Owlka for iPhone ${PQ_MIN_IPHONE_VERSION}, which completes it on your phone, ${PQ_IPHONE_ON_APP_STORE ? "is now on the App Store" : "is with Apple for review and will arrive through the App Store"}. Once your Mac and your iPhone, on iOS 26 or later, are both updated, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
     rows: [
       {
-        label: "Two locks on every message",
+        label: "Two locks on every upgraded message",
         value:
-          "Each message is sealed with X-Wing, which combines today's X25519 with the post-quantum ML-KEM-768, using the HPKE standard (RFC 9180) and AES-256-GCM. Reading a recorded message would mean breaking both.",
+          "Once both devices in a pair are updated, the contents of each message are sealed with X-Wing, a hybrid that combines today's X25519 with the post-quantum ML-KEM-768, using the HPKE standard (RFC 9180) and AES-256-GCM. Reading a recorded message would mean breaking both, so a quantum computer that breaks X25519 is not enough on its own.",
       },
       {
         label: "A fresh key for every message",
         value:
-          "Every message is sealed under its own new key. Each device also replaces its long-term key every week and erases old ones after about 63 days.",
+          "In an upgraded pair, every message is sealed under its own new key, and each device also replaces its long-term key every week and erases old ones after about 63 days.",
       },
       {
         label: "What it does not protect against",
@@ -138,7 +163,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "Where it works",
         value:
-          "The desktop app from version 0.1.243, the Android app, and the iPhone app on iOS 26 or later. iPhones on older iOS versions keep the standard encryption above. While a pair upgrades, messages in the older format are still accepted for up to 31 days.",
+          `Owlka for Mac ${PQ_MIN_DESKTOP_VERSION} or later, paired with Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later on iOS 26 or later. Both devices in a pair need these versions; until they have them, that pair keeps the standard encryption above, as do iPhones on older iOS versions. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
       },
     ],
   },

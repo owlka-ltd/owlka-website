@@ -88,21 +88,34 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // that describes something built but NOT yet live for customers. Flip a flag
 // to true only after checking the live state named beside it; never before.
 //
-// PQ_E2E_LIVE: the post-quantum section. Flip only when the `e2e_s1` flag is
-// ON for customers (spec owlka-docs designs/PQ_STAGE1_SEALED_ENVELOPE.md §10:
-// Tim's devices, a soak, then Tim's go). As of 2026-12-20 it is default OFF on
-// desktop, iOS and Android, so this section must stay hidden. ALSO before
-// flipping: the builds that carry Stage 1 must be RELEASED (desktop feed at or
-// above the version the "Where it works" row names, the Play Store Android
-// build, and the App Store iPhone build), and that row's version numbers must
-// be re-derived on the day (wiring #1250 shipped in 0.1.241, rev 3.8 #1269 in
-// 0.1.243).
-// Re-checked 2026-12-20: still OFF for customers. Desktop 0.1.245 carries the
-// Mac side but default off; it is on only on the founder's own devices as a
-// trial, and the iPhone side is TestFlight only. Stays false. Where it is on it
-// is mode 0: post-quantum confidentiality, CLASSICAL authentication. Never
-// claim post-quantum authentication.
-export const PQ_E2E_LIVE: boolean = false;
+// PQ_E2E_LIVE: the post-quantum section. Live only when post-quantum
+// encryption is ON for customers in RELEASED builds (desktop feed and App
+// Store), with the "Where it works" versions re-derived on the day.
+// 2026-12-20: the owner decided to switch post-quantum on for all customers,
+// so this branch flips the flag. It goes live ONLY with the exact minimum
+// versions below, confirmed live on the day, and PQ_VERSIONS_CONFIRMED set to
+// true in the same change. What is on is mode 0: post-quantum HYBRID
+// confidentiality of message contents (X-Wing: X25519 + ML-KEM-768) with
+// CLASSICAL authentication. Never claim post-quantum authentication.
+export const PQ_E2E_LIVE: boolean = true;
+// The versions the post-quantum announcement names. Mac only: Windows is NOT
+// named until its default-on is confirmed.
+// PQ_VERSIONS_CONFIRMED: the owner's decision (2026-12-20) to publish the
+// announcement on release day with these exact versions. Outside Vercel
+// preview builds, the build fails while PQ_E2E_LIVE is true unless this is
+// true and neither version contains "TBD". Vercel previews build with the
+// section hidden instead.
+export const PQ_MIN_DESKTOP_VERSION: string = "0.1.246";
+export const PQ_MIN_IPHONE_VERSION: string = "1.0.4";
+export const PQ_VERSIONS_CONFIRMED: boolean = true;
+// PQ_DESKTOP_RELEASED: false = "Today we are releasing Owlka <v> for Mac"
+// (published 2026-12-20, before the feed caught up). Flip to true, "We have
+// released", once download.owlka.com/mac/latest.json says PQ_MIN_DESKTOP_VERSION
+// or later.
+export const PQ_DESKTOP_RELEASED: boolean = false;
+// Flip when an iTunes lookup on com.owlkaltd.app returns PQ_MIN_IPHONE_VERSION
+// or later; the page then says the iPhone app is on the App Store.
+export const PQ_IPHONE_ON_APP_STORE: boolean = false;
 // LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
 // Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when
 // download.owlka.com/mac/latest.json AND windows/latest.json say 0.1.243+.

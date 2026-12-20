@@ -11,6 +11,8 @@ import {
   PQ_MIN_IPHONE_VERSION,
   PQ_VERSIONS_CONFIRMED,
   IOS_APP_LOCK_ON_APP_STORE,
+  LEDGER_AT_REST_LIVE,
+  MAC_TOOLS_V2_LIVE,
 } from "@/lib/flags";
 
 const LAST_UPDATED = "2026-12-20";
@@ -45,14 +47,19 @@ const SECURITY_SUMMARY: { label: string; value: string }[] = [
   },
   {
     label: "Sensitive actions ask first",
-    value:
-      "If Claude tries to read a saved password from the Mac's Keychain, browser passwords or cookies, text messages or a private key file, or to open a bank, broker or payment website in a browser it controls, Owlka asks the user first, in assisted and full auto modes. If it cannot ask, a secret read is refused. These checks catch the usual ways of doing these things, not every conceivable one.",
+    value: MAC_TOOLS_V2_LIVE
+      ? "If Claude tries to read a saved password from the Mac's Keychain, browser passwords or cookies, text messages or a private key file, or to open a bank, broker or payment website in a browser it controls, Owlka asks the user first, in assisted and full auto modes. If it cannot ask, a secret read is refused. These checks catch the usual ways of doing these things, not every conceivable one."
+      : "If Claude tries to read a saved password from the Mac's Keychain, browser passwords or cookies, text messages or a private key file, Owlka asks the user first, in assisted and full auto modes. If it cannot ask, the read is refused. These checks catch the usual ways of doing these things, not every conceivable one.",
   },
-  {
-    label: "Waiting messages are encrypted",
-    value:
-      "A message waiting on the computer to be delivered is stored encrypted, with the key in the computer's own password store.",
-  },
+  ...(LEDGER_AT_REST_LIVE
+    ? [
+        {
+          label: "Waiting messages are encrypted",
+          value:
+            "A message waiting on the computer to be delivered is stored encrypted, with the key in the computer's own password store. If that store cannot be reached, the message is kept readable rather than lost, and encrypted as soon as it can be.",
+        },
+      ]
+    : []),
   {
     label: "The relay server",
     value:

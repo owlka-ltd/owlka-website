@@ -123,7 +123,7 @@ const SECTIONS: Section[] = [
         a: (
           <>
             We can see connection metadata: that a phone and a computer talked, when,
-            the per-pair public-key identifiers, the IP addresses, and the byte
+            the public-key identifiers of your devices, the IP addresses, and the byte
             size of each sealed packet. We cannot see what you said, your
             files, your tool arguments, or your tool output. If hiding even that
             metadata matters to you, an internet-based assistant is the wrong

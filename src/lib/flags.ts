@@ -83,3 +83,24 @@ export const IOS_APP_STORE_URL: string | null =
 export const ANDROID_PLAY_STORE_AVAILABLE: boolean = true;
 export const ANDROID_PLAY_STORE_URL: string | null =
   "https://play.google.com/store/apps/details?id=com.owlka.app";
+
+// Security-page gates (2026-12-20). Each one hides a /security row or section
+// that describes something built but NOT yet live for customers. Flip a flag
+// to true only after checking the live state named beside it; never before.
+//
+// PQ_E2E_LIVE: the post-quantum section. Flip only when the `e2e_s1` flag is
+// ON for customers (spec owlka-docs designs/PQ_STAGE1_SEALED_ENVELOPE.md §10:
+// Tim's devices, a soak, then Tim's go). As of 2026-12-20 it is default OFF on
+// desktop, iOS and Android, so this section must stay hidden.
+export const PQ_E2E_LIVE: boolean = false;
+// LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
+// Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when
+// download.owlka.com/mac/latest.json AND windows/latest.json say 0.1.243+.
+export const LEDGER_AT_REST_LIVE: boolean = false;
+// MAC_TOOLS_V2_LIVE: "opening a bank website asks you first". Ships in desktop
+// 0.1.244 (owlka-desktop #1273, #1275). Flip when the feed says 0.1.244+.
+export const MAC_TOOLS_V2_LIVE: boolean = false;
+// IOS_APP_LOCK_ON_APP_STORE: the Face ID app lock (iOS #800) is in TestFlight
+// build 1.0.4 (265) only. While false the page says so. Flip when an iTunes
+// lookup on com.owlkaltd.app returns 1.0.4 or later.
+export const IOS_APP_LOCK_ON_APP_STORE: boolean = false;

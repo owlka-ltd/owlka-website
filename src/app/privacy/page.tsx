@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Owlka handles your data. Plain English. Last updated 2026-10-20.",
+    "How Owlka handles your data. Plain English. Last updated 2026-12-20.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
               Privacy Policy
             </h1>
-            <p className="mt-4 text-sm text-muted">Last updated 2026-10-20</p>
+            <p className="mt-4 text-sm text-muted">Last updated 2026-12-20</p>
           </header>
 
           <div className="prose prose-neutral max-w-none text-text/85 leading-relaxed space-y-8">
@@ -155,8 +155,8 @@ export default function PrivacyPage() {
                   sealed packets. Message contents, file contents, tool
                   arguments, and tool output are end-to-end encrypted and never
                   visible to us. What we record is: the public-key identifiers
-                  of the devices currently connecting (the per-pair keys you
-                  generated when you paired, never your name or your Apple ID),
+                  of the devices currently connecting (keys each device made for
+                  itself when Owlka was set up, never your name or your Apple ID),
                   the IP address of each connection, the byte size of each
                   sealed packet, and the timing of packets. We use this for
                   service reliability, load measurement, and abuse detection.
@@ -474,9 +474,10 @@ export default function PrivacyPage() {
                   delivers our push notifications.
                 </li>
                 <li>
-                  <strong>Cloudflare.</strong> Cloudflare fronts the encrypted
-                  relay. It sees connection metadata such as IP addresses and
-                  timing, plus sealed bytes it cannot decrypt.
+                  <strong>Cloudflare.</strong> Cloudflare serves our download host,
+                  download.owlka.com, which your desktop checks for updates. It
+                  sees the IP address and timing of those downloads. It is not
+                  in front of the relay.
                 </li>
                 <li>
                   <strong>Our relay host, Hetzner.</strong> A single small
@@ -615,9 +616,9 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 mt-3">
                 <li>
-                  <strong>Cloudflare</strong> fronts the relay from whichever of
-                  its locations is nearest to you, so it may see your IP address
-                  and sealed bytes outside the UK and EEA.
+                  <strong>Cloudflare</strong> serves our download host from
+                  whichever of its locations is nearest to you, so it may see
+                  your IP address outside the UK and EEA.
                 </li>
                 <li>
                   <strong>Apple</strong> operates Sign in with Apple and the push

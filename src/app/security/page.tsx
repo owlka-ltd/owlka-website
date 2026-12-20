@@ -5,8 +5,15 @@ import { Footer } from "@/components/Footer";
 import { PromoVideoFigure } from "@/components/PromoVideo";
 import { PROMO_SECURITY } from "@/lib/media";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  IOS_APP_LOCK_ON_APP_STORE,
+  LEDGER_AT_REST_LIVE,
+  MAC_TOOLS_V2_LIVE,
+  PQ_E2E_LIVE,
+} from "@/lib/flags";
 
-const LAST_UPDATED = "2026-08-01";
+// Bump to the merge day when this ships.
+const LAST_UPDATED = "2026-12-20";
 
 export const metadata: Metadata = {
   title: "Security",
@@ -30,7 +37,9 @@ export const metadata: Metadata = {
   },
 };
 
-type Row = { label: string; value: string };
+// `live: false` hides a row or section that describes something built but not
+// yet released to customers. The gates live in src/lib/flags.ts.
+type Row = { label: string; value: string; live?: boolean };
 
 type Section = {
   id: string;
@@ -38,9 +47,10 @@ type Section = {
   intro?: string;
   rows: Row[];
   footnote?: string;
+  live?: boolean;
 };
 
-const SECTIONS: Section[] = [
+const ALL_SECTIONS: Section[] = [
   {
     id: "shape",
     title: "The shape of the product",
@@ -72,8 +82,9 @@ const SECTIONS: Section[] = [
   {
     id: "crypto",
     title: "End-to-end encryption, in detail",
-    intro:
-      "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below.",
+    intro: PQ_E2E_LIVE
+      ? "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below. This is the standard scheme; on devices that support it, the post-quantum layer described in the next section is used instead."
+      : "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below.",
     rows: [
       {
         label: "Library",
@@ -96,9 +107,38 @@ const SECTIONS: Section[] = [
           "Poly1305 message authentication code. A tampered packet is rejected on the receiving device; the relay has no way to forge a packet that would be accepted.",
       },
       {
-        label: "Per-pair keypairs",
+        label: "Keys per device",
         value:
-          "Every phone-and-desktop pair generates its own keypair. Tim's phone paired with his home Mac has a different keypair from Tim's phone paired with his work laptop, and a different keypair again from his wife's phone paired with the same home Mac. Revoking one pair does not affect any other pair.",
+          "Each phone and each computer makes its own keys when Owlka is first set up on it, and Owlka never sends the private half anywhere. Because the shared secret comes from both devices' keys, every phone-and-computer pair has a secret no other pair has. Unpairing one phone does not affect any other pair.",
+      },
+    ],
+  },
+  {
+    id: "post-quantum",
+    title: "Post-quantum encryption",
+    live: PQ_E2E_LIVE,
+    intro:
+      "Someone could record encrypted traffic today and wait for a quantum computer able to break it. Owlka now seals messages between your phone and your computer in a way designed to resist that.",
+    rows: [
+      {
+        label: "Two locks on every message",
+        value:
+          "Each message is sealed with X-Wing, which combines today's X25519 with the post-quantum ML-KEM-768, using the HPKE standard (RFC 9180) and AES-256-GCM. Reading a recorded message would mean breaking both.",
+      },
+      {
+        label: "A fresh key for every message",
+        value:
+          "Every message is sealed under its own new key. Each device also replaces its long-term key every week and erases old ones after about 63 days.",
+      },
+      {
+        label: "What it does not protect against",
+        value:
+          "If someone steals a device's key, they can read the messages sealed to it, and erasing the key later does not undo that. A phone paired by typing a code, rather than scanning the QR code, gets post-quantum secrecy but not post-quantum proof of who sent each message. The relay still cannot read or forge messages, but it could delay or drop them.",
+      },
+      {
+        label: "Where it works",
+        value:
+          "The desktop app from version 0.1.243, the Android app, and the iPhone app on iOS 26 or later. iPhones on older iOS versions keep the standard encryption above. While a pair upgrades, messages in the older format are still accepted for up to 31 days.",
       },
     ],
   },
@@ -126,7 +166,12 @@ const SECTIONS: Section[] = [
       {
         label: "Where it runs",
         value:
-          "On a small server we operate, reachable only through a Cloudflare tunnel. Cloudflare terminates TLS at relay.owlka.com and forwards the sealed traffic to the relay, so the connection from your device is protected by Cloudflare's certificate and the origin is not exposed directly. The server stores no decryption key.",
+          "On a small server we operate. Your devices reach it at relay.owlka.com over an encrypted (TLS) connection, on top of the end-to-end sealing. The server stores no decryption key.",
+      },
+      {
+        label: "How we look after it",
+        value:
+          "Logging in to manage the server works only over a private network; it is closed to the public internet. The tools that can read a diagnostic report you send us cannot be reached from the internet at all. The relay software runs under its own restricted account rather than as the server's administrator, and each admin function needs its own separate key.",
       },
       {
         label: "The one other Owlka server",
@@ -149,7 +194,7 @@ const SECTIONS: Section[] = [
       {
         label: "Where your audio actually travels",
         value:
-          "From the iPhone app, the recording is sealed with your pair's keypair, sent to your own desktop, and your desktop passes it to ElevenLabs using your key. From the desktop app, the recording goes straight from your machine to ElevenLabs. Either way the request is billed to your own ElevenLabs account and governed by ElevenLabs' terms, not ours.",
+          "From the iPhone app, the recording is sealed with your pair's keys, sent to your own desktop, and your desktop passes it to ElevenLabs using your key. From the desktop app, the recording goes straight from your machine to ElevenLabs. Either way the request is billed to your own ElevenLabs account and governed by ElevenLabs' terms, not ours.",
       },
       {
         label: "The spoken reply goes there too",
@@ -207,13 +252,49 @@ const SECTIONS: Section[] = [
     ],
   },
   {
+    id: "safeguards",
+    title: "Safeguards on your Mac",
+    intro:
+      "Some things Claude could do on your Mac are too sensitive to happen without you. These are the ones Owlka puts in front of you.",
+    rows: [
+      {
+        label: "Your passwords and private data",
+        value:
+          "If Claude tries to read a saved password from your Mac's Keychain, your browsers' saved passwords or cookies, your text messages, or a private key file, Owlka asks you first. This holds in every mode, including full auto, and if Owlka has no way to ask you, the read is refused. It catches the usual ways of reading these, not every conceivable one.",
+      },
+      {
+        label: "Bank websites",
+        live: MAC_TOOLS_V2_LIVE,
+        value:
+          "If Claude tries to open a bank, broker or payment website in a browser it controls, Owlka asks you first.",
+      },
+      {
+        label: "No surprise repeats",
+        value:
+          "A message from your phone never runs twice. If one reaches your Mac late, it is not treated as new: a late button press or command is not run, and a late typed message arrives with a note saying how late it is. The emergency stop is the exception and always runs.",
+      },
+      {
+        label: "Waiting messages are encrypted",
+        live: LEDGER_AT_REST_LIVE,
+        value:
+          "Owlka keeps a message you sent until it has been delivered, so it is never lost. While it waits on your computer, its text is stored encrypted, with the key held in your computer's own password store. If that store cannot be reached, Owlka keeps the message readable rather than lose it, and encrypts it as soon as it can.",
+      },
+    ],
+  },
+  {
     id: "iphone",
     title: "The iPhone app",
     rows: [
       {
         label: "Keys in the Keychain",
         value:
-          "The keys that pair your phone to a desktop live in the iOS Keychain, protected by the device passcode and Face ID or Touch ID.",
+          "The keys that pair your phone to a desktop live in the iOS Keychain, on that phone only. They are left out of iCloud backups and cannot be read until the phone has been unlocked once after it starts.",
+      },
+      {
+        label: "Face ID lock",
+        value: IOS_APP_LOCK_ON_APP_STORE
+          ? "The app asks for Face ID, or your passcode, when you open it and after five minutes away, and hides its screen in the app switcher. Answering an approval from a notification also needs Face ID. It is on by default; you can turn it off under More > Account."
+          : "The test version of the iPhone app, on TestFlight, asks for Face ID, or your passcode, when you open it and after five minutes away, and hides its screen in the app switcher. Answering an approval from a notification also needs Face ID. It is not in the App Store version yet.",
       },
       {
         label: "Cached messages",
@@ -246,7 +327,7 @@ const SECTIONS: Section[] = [
       {
         label: "No SOC 2 or ISO 27001 in Owlka's own name yet",
         value:
-          "We do not yet hold SOC 2 or ISO 27001 in Owlka's own name. The relay runs on Cloudflare's network (SOC 2 Type II, ISO 27001) and the App Store distribution is Apple's. We will publish our own certification roadmap when we have one.",
+          "We do not yet hold SOC 2 or ISO 27001 in Owlka's own name. The App Store distribution is Apple's. We will publish our own certification roadmap when we have one.",
       },
       {
         label: "No model training on your work",
@@ -275,6 +356,10 @@ const SECTIONS: Section[] = [
     ],
   },
 ];
+
+const SECTIONS: Section[] = ALL_SECTIONS.filter((s) => s.live !== false).map(
+  (s) => ({ ...s, rows: s.rows.filter((r) => r.live !== false) }),
+);
 
 export default function SecurityPage() {
   return (

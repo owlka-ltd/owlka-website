@@ -6,7 +6,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { COMPANY_NAME } from "@/lib/company";
 import { IPhoneAppNote } from "@/components/IPhoneAppLink";
 
-const LAST_UPDATED = "2026-10-13";
+const LAST_UPDATED = "2026-12-20";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -47,7 +47,7 @@ const SECTIONS: Section[] = [
         q: "What is Owlka?",
         a: (
           <>
-            Owlka is an iPhone app that lets you drive Claude running on
+            Owlka is a phone app, for iPhone and Android, that lets you drive Claude running on
             your own computer, no terminal and no coding background needed. The computer
             does the real work and the phone is the front seat. The two talk to each other through an end-to-end encrypted
             relay that we operate but cannot read. Your code, your terminal,
@@ -81,11 +81,11 @@ const SECTIONS: Section[] = [
         ),
       },
       {
-        q: "Do I need both a computer and an iPhone?",
+        q: "Do I need both a computer and a phone?",
         a: (
           <>
-            Yes. Owlka is a desktop app and an iPhone app working together.
-            The computer runs Claude and holds your files. The iPhone is how you talk
+            Yes. Owlka is a desktop app and a phone app (iPhone or Android) working together.
+            The computer runs Claude and holds your files. The phone is how you talk
             to it from anywhere. Neither half does anything useful on its own.
           </>
         ),
@@ -103,10 +103,10 @@ const SECTIONS: Section[] = [
             No. Every message is encrypted on your phone or your computer before it
             leaves the device, and only your paired devices hold the keys. The
             relay looks at the recipient label on the outside of each sealed
-            envelope and forwards it by key prefix. It does not open envelopes,
-            it writes nothing to disk (it may hold a sealed packet in memory for
-            a short window while a device reconnects), and it does not log their
-            contents. We hold no master key and have no Owlka-side way to decrypt
+            envelope and forwards it by key prefix. It does not open envelopes
+            and does not log their contents. A sealed message waiting for an
+            offline device is held, still sealed, only until it is delivered,
+            and never more than 31 days. One exception: when Owlka holds an action for your approval, the short notification sent to your phone (a headline, the reason, and sometimes the command itself) crosses our relay without the end-to-end seal, because a push notification has to be readable to be delivered. We hold no master key and have no Owlka-side way to decrypt
             your conversation. The cryptographic detail is on the{" "}
             <Link
               href="/security"
@@ -125,7 +125,7 @@ const SECTIONS: Section[] = [
             We can see connection metadata: that a phone and a computer talked, when,
             the public-key identifiers of your devices, the IP addresses, and the byte
             size of each sealed packet. We cannot see what you said, your
-            files, your tool arguments, or your tool output. If hiding even that
+            files, or your tool output. One exception: when Owlka holds an action for your approval, the short notification sent to your phone (a headline, the reason, and sometimes the command itself) crosses our relay without the end-to-end seal, because a push notification has to be readable to be delivered. If hiding even that
             metadata matters to you, an internet-based assistant is the wrong
             shape. The full, honest list is in our{" "}
             <Link
@@ -241,7 +241,7 @@ const SECTIONS: Section[] = [
         q: "What platforms does Owlka support?",
         a: (
           <>
-            A Mac desktop app, a Windows desktop app, and an iPhone app. The Mac
+            A Mac desktop app, a Windows desktop app, an iPhone app and an Android app. The Mac
             app is signed and notarised by Apple and runs on Apple Silicon and
             Intel Macs. The Windows build is code-signed and runs on 64-bit
             Windows 10 and 11. <IPhoneAppNote /> Grab either desktop build on

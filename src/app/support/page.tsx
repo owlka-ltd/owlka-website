@@ -81,7 +81,7 @@ const faqs: FAQ[] = [
       <>
         Open the iPhone app, tap{" "}
         <span className="font-medium">
-          More, then Subscription, then &ldquo;Delete my account and
+          More, then Account, then &ldquo;Delete my account and
           data&rdquo;
         </span>
         . The app will wipe local data on your phone and send a delete
@@ -199,7 +199,7 @@ export default function SupportPage() {
               <ul className="space-y-3 text-text/85 leading-relaxed">
                 <li>
                   <span className="font-semibold">iPhone:</span> iOS 17 or
-                  later.
+                  later. Post-quantum encryption needs iOS 26 or later.
                 </li>
                 <li>
                   <span className="font-semibold">Mac desktop:</span> macOS

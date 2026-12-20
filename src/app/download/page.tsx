@@ -46,7 +46,7 @@ export default function DownloadPage() {
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-text/75 leading-relaxed max-w-2xl mx-auto">
             One installer. Open it, install Owlka, and launch. The app pairs
-            with the Owlka iPhone app over an encrypted middleman so you can
+            with the Owlka app for iPhone or Android over an encrypted middleman so you can
             pick up your work from the sofa. Both builds are code-signed.
           </p>
 
@@ -73,7 +73,7 @@ export default function DownloadPage() {
             <Step
               n="3"
               title="Pair your phone"
-              body="Scan a one-time QR with the Owlka iPhone app. One account covers two phones and two computers."
+              body="Scan a one-time QR code with the Owlka phone app. One account covers two phones and two computers."
             />
           </div>
 

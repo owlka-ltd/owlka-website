@@ -15,16 +15,25 @@ import {
   PQ_VERSIONS_CONFIRMED,
 } from "@/lib/flags";
 
-// A placeholder version must never reach the live page.
-if (
-  PQ_E2E_LIVE &&
-  (!PQ_VERSIONS_CONFIRMED ||
-    [PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v)))
-) {
+// A placeholder or unconfirmed version must never reach the live page.
+// Production builds (VERCEL_ENV=production) and every non-Vercel build (local,
+// CI) FAIL while the versions are unconfirmed. Vercel preview/development
+// builds succeed with the post-quantum section hidden, so a held branch does
+// not email "Preview deployment failed".
+const PQ_CONFIRMED =
+  PQ_VERSIONS_CONFIRMED &&
+  ![PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v));
+const IS_VERCEL_PREVIEW =
+  process.env.VERCEL_ENV === "preview" ||
+  process.env.VERCEL_ENV === "development";
+if (PQ_E2E_LIVE && !PQ_CONFIRMED && !IS_VERCEL_PREVIEW) {
   throw new Error(
     "PQ_E2E_LIVE is true but the post-quantum minimum versions are not confirmed live (src/lib/flags.ts).",
   );
 }
+// Rendered only when confirmed; in a preview with unconfirmed versions the
+// section and its intro sentence stay off.
+const PQ_SHOW = PQ_E2E_LIVE && PQ_CONFIRMED;
 
 // Bump to the merge day when this ships.
 const LAST_UPDATED = "2026-12-20";
@@ -96,7 +105,7 @@ const ALL_SECTIONS: Section[] = [
   {
     id: "crypto",
     title: "End-to-end encryption, in detail",
-    intro: PQ_E2E_LIVE
+    intro: PQ_SHOW
       ? "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below. This is the standard scheme; on devices that support it, the post-quantum layer described in the next section is used instead."
       : "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below.",
     rows: [
@@ -130,7 +139,7 @@ const ALL_SECTIONS: Section[] = [
   {
     id: "post-quantum",
     title: "Post-quantum encryption",
-    live: PQ_E2E_LIVE,
+    live: PQ_SHOW,
     intro:
       `We have upgraded our encryption. If your computer runs Owlka for Mac or Windows ${PQ_MIN_DESKTOP_VERSION} or later, and your iPhone runs Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later on iOS 26 or later, the contents of your messages are now sealed with post-quantum encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. Message contents are now sealed with a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade. Other pairs keep the standard encryption.`,
     rows: [

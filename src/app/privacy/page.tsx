@@ -80,12 +80,11 @@ export default function PrivacyPage() {
                   sold or shared for marketing.
                 </li>
                 <li>
-                  <strong>Device identifiers for pairing.</strong> When you
-                  pair your phone with a desktop, Owlka generates a random
-                  identifier for each device and a public key for each pairing.
-                  We use these to route encrypted packets to the right device.
-                  They are random, reset if you re-pair or reinstall, and are
-                  not derived from your name or your Apple ID.
+                  <strong>Device identifiers for pairing.</strong> When Owlka is
+                  set up on a device, it makes a random identifier and a public
+                  key for that device. We use these to route encrypted packets
+                  to the right device. They are random and are not derived from
+                  your name or your Apple ID.
                 </li>
                 <li>
                   <strong>Usage analytics. On by default, in every version of

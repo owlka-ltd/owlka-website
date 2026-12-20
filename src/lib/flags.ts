@@ -91,7 +91,12 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // PQ_E2E_LIVE: the post-quantum section. Flip only when the `e2e_s1` flag is
 // ON for customers (spec owlka-docs designs/PQ_STAGE1_SEALED_ENVELOPE.md §10:
 // Tim's devices, a soak, then Tim's go). As of 2026-12-20 it is default OFF on
-// desktop, iOS and Android, so this section must stay hidden.
+// desktop, iOS and Android, so this section must stay hidden. ALSO before
+// flipping: the builds that carry Stage 1 must be RELEASED (desktop feed at or
+// above the version the "Where it works" row names, the Play Store Android
+// build, and the App Store iPhone build), and that row's version numbers must
+// be re-derived on the day (wiring #1250 shipped in 0.1.241, rev 3.8 #1269 in
+// 0.1.243).
 export const PQ_E2E_LIVE: boolean = false;
 // LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
 // Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when

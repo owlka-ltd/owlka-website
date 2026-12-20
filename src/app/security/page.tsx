@@ -171,7 +171,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "How we look after it",
         value:
-          "Logging in to manage the server works only over a private network; it is closed to the public internet. The tools that can read a diagnostic report you send us cannot be reached from the internet at all. The relay software runs under its own restricted account rather than as the server's administrator, and each admin function needs its own separate key.",
+          "Day-to-day logging in to manage the server works only over a private network. The tools that can read a diagnostic report you send us cannot be reached from the internet at all. The relay software runs under its own restricted account rather than as the server's administrator, and the tools that read diagnostic reports need their own separate key.",
       },
       {
         label: "The one other Owlka server",
@@ -255,12 +255,12 @@ const ALL_SECTIONS: Section[] = [
     id: "safeguards",
     title: "Safeguards on your Mac",
     intro:
-      "Some things Claude could do on your Mac are too sensitive to happen without you. These are the ones Owlka puts in front of you.",
+      "Some things Claude could do on your Mac are too sensitive to happen without you. Among the things Owlka puts in front of you:",
     rows: [
       {
         label: "Your passwords and private data",
         value:
-          "If Claude tries to read a saved password from your Mac's Keychain, your browsers' saved passwords or cookies, your text messages, or a private key file, Owlka asks you first. This holds in every mode, including full auto, and if Owlka has no way to ask you, the read is refused. It catches the usual ways of reading these, not every conceivable one.",
+          "If Claude tries to read a saved password from your Mac's Keychain, your browsers' saved passwords or cookies, your text messages, or a private key file, Owlka asks you first. This holds in assisted and full auto modes, and if Owlka has no way to ask you, the read is refused. It catches the usual ways of reading these, not every conceivable one.",
       },
       {
         label: "Bank websites",
@@ -269,15 +269,15 @@ const ALL_SECTIONS: Section[] = [
           "If Claude tries to open a bank, broker or payment website in a browser it controls, Owlka asks you first.",
       },
       {
-        label: "No surprise repeats",
+        label: "Late messages",
         value:
-          "A message from your phone never runs twice. If one reaches your Mac late, it is not treated as new: a late button press or command is not run, and a late typed message arrives with a note saying how late it is. The emergency stop is the exception and always runs.",
+          "When Owlka can tell a typed message reached your Mac late, it adds a note saying how late, so Claude checks it still makes sense before acting. The emergency stop always runs, however late it arrives.",
       },
       {
         label: "Waiting messages are encrypted",
         live: LEDGER_AT_REST_LIVE,
         value:
-          "Owlka keeps a message you sent until it has been delivered, so it is never lost. While it waits on your computer, its text is stored encrypted, with the key held in your computer's own password store. If that store cannot be reached, Owlka keeps the message readable rather than lose it, and encrypts it as soon as it can.",
+          "Owlka keeps a message you sent until your computer confirms it has been delivered. While it waits on your computer, its text is stored encrypted, with the key held in your computer's own password store. If that store cannot be reached, Owlka keeps the message readable rather than lose it, and encrypts it as soon as it can.",
       },
     ],
   },
@@ -288,13 +288,13 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "Keys in the Keychain",
         value:
-          "The keys that pair your phone to a desktop live in the iOS Keychain, on that phone only. They are left out of iCloud backups and cannot be read until the phone has been unlocked once after it starts.",
+          "The keys that pair your phone to a desktop live in the iOS Keychain, on that phone only. They do not move to a new phone when you restore from a backup, and cannot be read until the phone has been unlocked once after it starts.",
       },
       {
         label: "Face ID lock",
         value: IOS_APP_LOCK_ON_APP_STORE
-          ? "The app asks for Face ID, or your passcode, when you open it and after five minutes away, and hides its screen in the app switcher. Answering an approval from a notification also needs Face ID. It is on by default; you can turn it off under More > Account."
-          : "The test version of the iPhone app, on TestFlight, asks for Face ID, or your passcode, when you open it and after five minutes away, and hides its screen in the app switcher. Answering an approval from a notification also needs Face ID. It is not in the App Store version yet.",
+          ? "The app asks for Face ID, or your passcode, when you open it and after five minutes away, and hides its screen in the app switcher. Answering an approval from a notification also needs Face ID. It is on by default and needs a passcode set on your phone; you can turn it off under More > Account."
+          : "The test version of the iPhone app, on TestFlight, asks for Face ID, or your passcode, when you open it and after five minutes away, and hides its screen in the app switcher. Answering an approval from a notification also needs Face ID. It needs a passcode set on your phone, and it is not in the App Store version yet.",
       },
       {
         label: "Cached messages",

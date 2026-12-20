@@ -104,7 +104,7 @@ export const PQ_E2E_LIVE: boolean = true;
 // com.owlkaltd.app. The build fails while PQ_E2E_LIVE is true unless
 // PQ_VERSIONS_CONFIRMED is true and neither version contains "TBD".
 export const PQ_MIN_DESKTOP_VERSION: string = "0.1.246";
-export const PQ_MIN_IPHONE_VERSION: string = "TBD";
+export const PQ_MIN_IPHONE_VERSION: string = "1.0.4";
 // Set to true only after checking both versions above against the live
 // feed and the App Store on the merge day.
 export const PQ_VERSIONS_CONFIRMED: boolean = false;

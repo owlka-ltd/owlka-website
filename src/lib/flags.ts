@@ -98,24 +98,27 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // confidentiality of message contents (X-Wing: X25519 + ML-KEM-768) with
 // CLASSICAL authentication. Never claim post-quantum authentication.
 export const PQ_E2E_LIVE: boolean = true;
-// The versions the post-quantum announcement names. Mac only: Windows is NOT
-// named until its default-on is confirmed.
+// The desktop version the post-quantum announcement names. Mac only: Windows
+// is NOT named until its default-on is confirmed. No phone version is named:
+// under spec rev 3.11 a Mac upgrades only phones that advertise the new
+// capability, and the first such builds (iPhone 1.0.5, Android 1.0.2) are not
+// released yet. iPhone 1.0.4 does NOT complete it; never name it here.
 // PQ_VERSIONS_CONFIRMED: the owner's decision (2026-12-20) to publish the
-// announcement on release day with these exact versions. Outside Vercel
-// preview builds, the build fails while PQ_E2E_LIVE is true unless this is
-// true and neither version contains "TBD". Vercel previews build with the
-// section hidden instead.
+// announcement on release day. Outside Vercel preview builds, the build fails
+// while PQ_E2E_LIVE is true unless this is true and the version does not
+// contain "TBD". Vercel previews build with the section hidden instead.
 export const PQ_MIN_DESKTOP_VERSION: string = "0.1.246";
-export const PQ_MIN_IPHONE_VERSION: string = "1.0.4";
 export const PQ_VERSIONS_CONFIRMED: boolean = true;
 // PQ_DESKTOP_RELEASED: false = "Today we are releasing Owlka <v> for Mac"
 // (published 2026-12-20, before the feed caught up). Flip to true, "We have
 // released", once download.owlka.com/mac/latest.json says PQ_MIN_DESKTOP_VERSION
 // or later.
 export const PQ_DESKTOP_RELEASED: boolean = false;
-// Flip when an iTunes lookup on com.owlkaltd.app returns PQ_MIN_IPHONE_VERSION
-// or later; the page then says the iPhone app is on the App Store.
-export const PQ_IPHONE_ON_APP_STORE: boolean = false;
+// PQ_PHONE_UPDATES_RELEASED: false = the phone updates that complete
+// post-quantum are "coming next". Flip, and name the versions on the page, only
+// when the capability-advertising builds are live: iPhone 1.0.5+ on the App
+// Store (iTunes lookup com.owlkaltd.app) AND Android 1.0.2+ on Google Play.
+export const PQ_PHONE_UPDATES_RELEASED: boolean = false;
 // LEDGER_AT_REST_LIVE: "messages waiting on your computer are encrypted".
 // Ships in desktop 0.1.243 (owlka-desktop #1265). Flip when
 // download.owlka.com/mac/latest.json AND windows/latest.json say 0.1.243+.

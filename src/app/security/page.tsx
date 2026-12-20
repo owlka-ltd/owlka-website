@@ -11,9 +11,8 @@ import {
   MAC_TOOLS_V2_LIVE,
   PQ_E2E_LIVE,
   PQ_MIN_DESKTOP_VERSION,
-  PQ_MIN_IPHONE_VERSION,
   PQ_VERSIONS_CONFIRMED,
-  PQ_IPHONE_ON_APP_STORE,
+  PQ_PHONE_UPDATES_RELEASED,
   PQ_DESKTOP_RELEASED,
 } from "@/lib/flags";
 
@@ -24,7 +23,7 @@ import {
 // not email "Preview deployment failed".
 const PQ_CONFIRMED =
   PQ_VERSIONS_CONFIRMED &&
-  ![PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v));
+  !/TBD/i.test(PQ_MIN_DESKTOP_VERSION);
 const IS_VERCEL_PREVIEW =
   process.env.VERCEL_ENV === "preview" ||
   process.env.VERCEL_ENV === "development";
@@ -143,7 +142,7 @@ const ALL_SECTIONS: Section[] = [
     title: "Post-quantum encryption",
     live: PQ_SHOW,
     intro:
-      `We have upgraded our encryption. ${PQ_DESKTOP_RELEASED ? "We have released" : "Today we are releasing"} Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac, which switches on post-quantum encryption. Owlka for iPhone ${PQ_MIN_IPHONE_VERSION}, which completes it on your phone, ${PQ_IPHONE_ON_APP_STORE ? "is now on the App Store" : "is with Apple for review and will arrive through the App Store"}. Once your Mac and your iPhone, on iOS 26 or later, are both updated, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
+      `We have upgraded our encryption. ${PQ_DESKTOP_RELEASED ? "We have released" : "Today we are releasing"} Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac, which switches on post-quantum encryption. It protects your messages once your phone app is also updated: ${PQ_PHONE_UPDATES_RELEASED ? "the iPhone and Android updates that complete it are now available" : "the iPhone and Android updates that complete it are coming next"}. Once your Mac and your phone are both updated, and an iPhone is on iOS 26 or later, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
     rows: [
       {
         label: "Two locks on every upgraded message",
@@ -163,7 +162,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "Where it works",
         value:
-          `Owlka for Mac ${PQ_MIN_DESKTOP_VERSION} or later, paired with Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} or later on iOS 26 or later. Both devices in a pair need these versions; until they have them, that pair keeps the standard encryption above, as do iPhones on older iOS versions. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
+          `Owlka for Mac ${PQ_MIN_DESKTOP_VERSION} or later, paired with a phone running the iPhone or Android update that completes it${PQ_PHONE_UPDATES_RELEASED ? "" : " (coming next, not yet released)"}, and for iPhone, iOS 26 or later. Both devices in a pair need to be updated; until they are, that pair keeps the standard encryption above, as do iPhones on older iOS versions. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
       },
     ],
   },

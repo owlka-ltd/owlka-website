@@ -107,7 +107,7 @@ const ALL_SECTIONS: Section[] = [
     id: "crypto",
     title: "End-to-end encryption, in detail",
     intro: PQ_SHOW
-      ? "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below. This is the standard scheme; on devices that support it, the post-quantum layer described in the next section is used instead."
+      ? "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below. This is the standard scheme; when both devices in a pair have the updated apps, the post-quantum layer described in the next section is used instead."
       : "Owlka uses well-known, open, public-key authenticated encryption primitives. The exact algorithms are listed below.",
     rows: [
       {
@@ -145,14 +145,14 @@ const ALL_SECTIONS: Section[] = [
       `We have upgraded our encryption. We have released Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac and Windows, which includes post-quantum encryption. Owlka for iPhone ${PQ_MIN_IPHONE_VERSION}, which completes it on your phone, ${PQ_IPHONE_ON_APP_STORE ? "is now on the App Store" : "is with Apple for review and will arrive through the App Store"}. Once your computer and your iPhone, on iOS 26 or later, are both updated, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
     rows: [
       {
-        label: "Two locks on every message",
+        label: "Two locks on every upgraded message",
         value:
-          "The contents of each message are sealed with X-Wing, a hybrid that combines today's X25519 with the post-quantum ML-KEM-768, using the HPKE standard (RFC 9180) and AES-256-GCM. Reading a recorded message would mean breaking both, so a quantum computer that breaks X25519 is not enough on its own.",
+          "Once both devices in a pair are updated, the contents of each message are sealed with X-Wing, a hybrid that combines today's X25519 with the post-quantum ML-KEM-768, using the HPKE standard (RFC 9180) and AES-256-GCM. Reading a recorded message would mean breaking both, so a quantum computer that breaks X25519 is not enough on its own.",
       },
       {
         label: "A fresh key for every message",
         value:
-          "Every message is sealed under its own new key. Each device also replaces its long-term key every week and erases old ones after about 63 days.",
+          "In an upgraded pair, every message is sealed under its own new key, and each device also replaces its long-term key every week and erases old ones after about 63 days.",
       },
       {
         label: "What it does not protect against",

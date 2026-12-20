@@ -6,9 +6,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import {
   PQ_DESKTOP_RELEASED,
   PQ_E2E_LIVE,
-  PQ_IPHONE_ON_APP_STORE,
+  PQ_PHONE_UPDATES_RELEASED,
   PQ_MIN_DESKTOP_VERSION,
-  PQ_MIN_IPHONE_VERSION,
   PQ_VERSIONS_CONFIRMED,
   IOS_APP_LOCK_ON_APP_STORE,
   LEDGER_AT_REST_LIVE,
@@ -22,7 +21,7 @@ const LAST_UPDATED = "2026-12-20";
 const PQ_SHOW =
   PQ_E2E_LIVE &&
   PQ_VERSIONS_CONFIRMED &&
-  ![PQ_MIN_DESKTOP_VERSION, PQ_MIN_IPHONE_VERSION].some((v) => /TBD/i.test(v));
+  !/TBD/i.test(PQ_MIN_DESKTOP_VERSION);
 
 // A short summary for an infosec reviewer. Every row restates something
 // /security already says; that page is the source of truth.
@@ -36,7 +35,7 @@ const SECURITY_SUMMARY: { label: string; value: string }[] = [
     ? [
         {
           label: "Post-quantum encryption",
-          value: `${PQ_DESKTOP_RELEASED ? "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " has been released" : "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " is being released today"}, switching on post-quantum encryption. Owlka for iPhone ${PQ_MIN_IPHONE_VERSION} ${PQ_IPHONE_ON_APP_STORE ? "is on the App Store" : "is with Apple for review"}. Once a Mac and an iPhone on iOS 26 or later both have these versions, message contents between them are sealed with a hybrid of X25519 and ML-KEM-768. Proving who sent a message still uses today's standard methods, not post-quantum ones. Other pairs use the standard encryption above.`,
+          value: `${PQ_DESKTOP_RELEASED ? "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " has been released" : "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " is being released today"}, switching on post-quantum encryption. It protects messages once the phone app is also updated: ${PQ_PHONE_UPDATES_RELEASED ? "the iPhone and Android updates that complete it are now available" : "the iPhone and Android updates that complete it are coming next"}. Once a Mac and a phone are both updated, and an iPhone is on iOS 26 or later, message contents between them are sealed with a hybrid of X25519 and ML-KEM-768. Proving who sent a message still uses today's standard methods, not post-quantum ones. Other pairs use the standard encryption above.`,
         },
       ]
     : []),

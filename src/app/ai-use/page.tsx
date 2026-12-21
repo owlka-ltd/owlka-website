@@ -140,7 +140,7 @@ const SECTIONS: Section[] = [
       {
         label: "End-to-end encrypted",
         value:
-          "Messages between your phone and your computer are encrypted on the sending device before they leave it. Our relay forwards sealed packets and cannot read them, apart from the short approval notification text that older versions still send, described on the security page. We do not hold the keys.",
+          "Messages between your phone and your computer are encrypted on the sending device before they leave it. Our relay forwards sealed packets and cannot read them, apart from the short approval notification text that older versions still send unsealed, described on the security page. We do not hold the keys.",
       },
       {
         label: "No training on your work",

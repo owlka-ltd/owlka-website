@@ -106,7 +106,7 @@ const SECTIONS: Section[] = [
             envelope and forwards it by key prefix. It does not open envelopes
             and does not log their contents. A sealed message waiting for an
             offline device is held, still sealed, only until it is delivered,
-            and never more than 31 days. Notifications: from Owlka 0.1.246, with an updated phone app, the text of approval and alert notifications is sealed end to end too, and the relay, Apple and Google see only a generic notice. A phone that is not updated yet gets a generic alert, and older desktop versions still send the short text unsealed. We hold no master key and have no Owlka-side way to decrypt
+            and never more than 31 days. Notifications: Owlka 0.1.246 seals the text of approval and alert notifications end to end once your phone app is updated too (coming next), and the relay, Apple and Google then see only a generic notice. Until then your phone gets a generic alert, and older desktop versions still send the short text unsealed. We hold no master key and have no Owlka-side way to decrypt
             your conversation. The cryptographic detail is on the{" "}
             <Link
               href="/security"
@@ -125,7 +125,7 @@ const SECTIONS: Section[] = [
             We can see connection metadata: that a phone and a computer talked, when,
             the public-key identifiers of your devices, the IP addresses, and the byte
             size of each sealed packet. We cannot see what you said, your
-            files, or your tool output. Notifications: from Owlka 0.1.246, with an updated phone app, the text of approval and alert notifications is sealed end to end too, and the relay, Apple and Google see only a generic notice. A phone that is not updated yet gets a generic alert, and older desktop versions still send the short text unsealed. If hiding even the
+            files, or your tool output. Notifications: Owlka 0.1.246 seals the text of approval and alert notifications end to end once your phone app is updated too (coming next), and the relay, Apple and Google then see only a generic notice. Until then your phone gets a generic alert, and older desktop versions still send the short text unsealed. If hiding even the
             metadata matters to you, an internet-based assistant is the wrong
             shape. The full, honest list is in our{" "}
             <Link

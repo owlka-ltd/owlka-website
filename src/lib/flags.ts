@@ -99,7 +99,7 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // CLASSICAL authentication. Never claim post-quantum authentication.
 export const PQ_E2E_LIVE: boolean = true;
 // The desktop version the post-quantum announcement names, for Mac AND Windows
-// (both feeds must say this version before the page goes live). No phone version is named:
+// (PQ_DESKTOP_RELEASED gates the "released" wording). No phone version is named:
 // under spec rev 3.11 a Mac upgrades only phones that advertise the new
 // capability, and the first such builds (iPhone 1.0.5, Android 1.0.2) are not
 // released yet. iPhone 1.0.4 does NOT complete it; never name it here.
@@ -112,7 +112,6 @@ export const PQ_VERSIONS_CONFIRMED: boolean = true;
 // PQ_DESKTOP_RELEASED: false = "Today we are releasing Owlka <v>". true = it
 // is released. Flip to true only once download.owlka.com/mac/latest.json AND
 // windows/latest.json say PQ_MIN_DESKTOP_VERSION or later.
-// FLIPPED 2026-12-21 (0.1.246, Mac and Windows).
 export const PQ_DESKTOP_RELEASED: boolean = true;
 // PQ_PHONE_UPDATES_RELEASED: false = the phone updates that complete
 // post-quantum are "coming next". Flip, and name the versions on the page, only

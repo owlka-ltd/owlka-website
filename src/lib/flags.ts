@@ -98,8 +98,8 @@ export const ANDROID_PLAY_STORE_URL: string | null =
 // confidentiality of message contents (X-Wing: X25519 + ML-KEM-768) with
 // CLASSICAL authentication. Never claim post-quantum authentication.
 export const PQ_E2E_LIVE: boolean = true;
-// The desktop version the post-quantum announcement names. Mac only: Windows
-// is NOT named until its default-on is confirmed. No phone version is named:
+// The desktop version the post-quantum announcement names, for Mac AND Windows
+// (both feeds must say this version before the page goes live). No phone version is named:
 // under spec rev 3.11 a Mac upgrades only phones that advertise the new
 // capability, and the first such builds (iPhone 1.0.5, Android 1.0.2) are not
 // released yet. iPhone 1.0.4 does NOT complete it; never name it here.
@@ -109,11 +109,11 @@ export const PQ_E2E_LIVE: boolean = true;
 // contain "TBD". Vercel previews build with the section hidden instead.
 export const PQ_MIN_DESKTOP_VERSION: string = "0.1.246";
 export const PQ_VERSIONS_CONFIRMED: boolean = true;
-// PQ_DESKTOP_RELEASED: false = "Today we are releasing Owlka <v> for Mac"
-// (published 2026-12-20, before the feed caught up). Flip to true, "We have
-// released", once download.owlka.com/mac/latest.json says PQ_MIN_DESKTOP_VERSION
-// or later.
-export const PQ_DESKTOP_RELEASED: boolean = false;
+// PQ_DESKTOP_RELEASED: false = "Today we are releasing Owlka <v>". true = it
+// is released. Flip to true only once download.owlka.com/mac/latest.json AND
+// windows/latest.json say PQ_MIN_DESKTOP_VERSION or later.
+// FLIPPED 2026-12-21 (0.1.246, Mac and Windows).
+export const PQ_DESKTOP_RELEASED: boolean = true;
 // PQ_PHONE_UPDATES_RELEASED: false = the phone updates that complete
 // post-quantum are "coming next". Flip, and name the versions on the page, only
 // when the capability-advertising builds are live: iPhone 1.0.5+ on the App

@@ -142,7 +142,7 @@ const ALL_SECTIONS: Section[] = [
     title: "Post-quantum encryption",
     live: PQ_SHOW,
     intro:
-      `We have upgraded our encryption. ${PQ_DESKTOP_RELEASED ? "We have released" : "Today we are releasing"} Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac, which switches on post-quantum encryption. It protects your messages once your phone app is also updated: ${PQ_PHONE_UPDATES_RELEASED ? "the iPhone and Android updates that complete it are now available" : "the iPhone and Android updates that complete it are coming next"}. Once your Mac and your phone are both updated, and an iPhone is on iOS 26 or later, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
+      `We have upgraded our encryption. Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac and Windows ${PQ_DESKTOP_RELEASED ? "switches" : "will switch"} on post-quantum encryption by default. It protects your messages once your phone app is also updated: ${PQ_PHONE_UPDATES_RELEASED ? "the iPhone and Android updates that complete it are now available" : "the iPhone and Android updates that complete it are coming next"}. Once your Mac and your phone are both updated, and an iPhone is on iOS 26 or later, the contents of the messages between them are sealed with post-quantum encryption; until then they keep the standard encryption. Someone could record encrypted traffic today and wait for a quantum computer able to break today's encryption. The post-quantum seal is a hybrid of today's X25519 and the post-quantum ML-KEM-768, so a quantum computer that breaks X25519 would not on its own be enough to read a message sent after the upgrade.`,
     rows: [
       {
         label: "Two locks on every upgraded message",
@@ -162,7 +162,7 @@ const ALL_SECTIONS: Section[] = [
       {
         label: "Where it works",
         value:
-          `Owlka for Mac ${PQ_MIN_DESKTOP_VERSION} or later, paired with a phone running the iPhone or Android update that completes it${PQ_PHONE_UPDATES_RELEASED ? "" : " (coming next, not yet released)"}, and for iPhone, iOS 26 or later. Both devices in a pair need to be updated; until they are, that pair keeps the standard encryption above, as do iPhones on older iOS versions. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
+          `Owlka for Mac or Windows ${PQ_MIN_DESKTOP_VERSION} or later, paired with a phone running the iPhone or Android update that completes it${PQ_PHONE_UPDATES_RELEASED ? "" : " (coming next, not yet released)"}, and for iPhone, iOS 26 or later. Both devices in a pair need to be updated; until they are, that pair keeps the standard encryption above, as do iPhones on older iOS versions. While a pair upgrades, messages in the older format are still accepted for up to 31 days.`,
       },
     ],
   },
@@ -339,9 +339,9 @@ const ALL_SECTIONS: Section[] = [
       "We would rather lose a sale than mislead you. The items below are limits of the product and the company as they stand today.",
     rows: [
       {
-        label: "We see metadata, and we see approval notifications",
+        label: "We see metadata, and older approval notifications",
         value:
-          "We can see that your phone and your desktop talked, when they talked, and how much data they exchanged. We cannot see what they said: your messages are sealed on the device and the relay has no way to open them. There is one real exception, and it is worth stating clearly. When Owlka holds an action for your approval and pushes a notification to your phone, the text of that notification crosses our relay unsealed, because a push notification has to be readable to be delivered. That text is the short headline describing what Claude wants to do, the reason it was held for you, and, when no headline was written, the command itself. Your conversation is not in it, but it is not nothing. If hiding even that matters to you, an internet-based assistant is the wrong shape.",
+          "We can see that your phone and your desktop talked, when they talked, and how much data they exchanged. We cannot see what they said: your messages are sealed on the device and the relay has no way to open them. Notifications used to be the one real exception, and it is worth stating clearly. From Owlka 0.1.246 on Mac and Windows, with an updated phone app, the text of an approval or alert notification is sealed end to end, and the relay, Apple and Google see only a generic notice. Until your phone app is updated, it gets a generic alert without the details. Older desktop versions still push the short text (the headline describing what Claude wants to do, the reason it was held for you, and, when no headline was written, the command itself) across our relay unsealed, because a push notification has to be readable to be delivered. Your conversation is not in it, but it is not nothing. If hiding even that matters to you, keep Owlka and your phone app up to date.",
       },
       {
         label: "What you send to Claude goes to Anthropic, not to us",

@@ -35,14 +35,14 @@ const SECURITY_SUMMARY: { label: string; value: string }[] = [
     ? [
         {
           label: "Post-quantum encryption",
-          value: `${PQ_DESKTOP_RELEASED ? "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " has been released" : "Owlka for Mac " + PQ_MIN_DESKTOP_VERSION + " is being released today"}, switching on post-quantum encryption. It protects messages once the phone app is also updated: ${PQ_PHONE_UPDATES_RELEASED ? "the iPhone and Android updates that complete it are now available" : "the iPhone and Android updates that complete it are coming next"}. Once a Mac and a phone are both updated, and an iPhone is on iOS 26 or later, message contents between them are sealed with a hybrid of X25519 and ML-KEM-768. Proving who sent a message still uses today's standard methods, not post-quantum ones. Other pairs use the standard encryption above.`,
+          value: `Owlka ${PQ_MIN_DESKTOP_VERSION} for Mac and Windows ${PQ_DESKTOP_RELEASED ? "switches" : "will switch"} on post-quantum encryption by default. It protects messages once the phone app is also updated: ${PQ_PHONE_UPDATES_RELEASED ? "the iPhone and Android updates that complete it are now available" : "the iPhone and Android updates that complete it are coming next"}. Once a Mac and a phone are both updated, and an iPhone is on iOS 26 or later, message contents between them are sealed with a hybrid of X25519 and ML-KEM-768. Proving who sent a message still uses today's standard methods, not post-quantum ones. Other pairs use the standard encryption above.`,
         },
       ]
     : []),
   {
-    label: "One thing is not end-to-end sealed",
+    label: "Approval and alert notifications",
     value:
-      "When Owlka holds an action for approval, the short notification sent to the phone (a headline, the reason, and sometimes the command itself) crosses the relay unsealed, because a push notification has to be readable to be delivered.",
+      "From Owlka 0.1.246 on Mac and Windows, the text of an approval or alert notification (a headline, the reason, and sometimes the command itself) is sealed end to end, with an updated phone app. The relay, Apple and Google see only a generic notice. A phone that has not been updated yet gets a generic alert without the details. Older desktop versions still send the short text unsealed.",
   },
   {
     label: "Sensitive actions ask first",
@@ -171,8 +171,9 @@ Only if we use voice:
 
 All traffic is on port 443 over HTTPS/WebSocket. TLS inspection can stay enabled:
 Owlka's message content is end-to-end encrypted at the application layer, so a
-proxy that terminates transport TLS cannot read messages. It can read the short
-approval notification text, which is not end-to-end sealed. The domains just
+proxy that terminates transport TLS cannot read messages. With Owlka
+0.1.246 and an updated phone app, the text of approval and alert notifications
+is sealed end to end too; older versions send that short text unsealed. The domains just
 need to be reachable, with WebSocket allowed on relay.owlka.com.`;
 
 export default function EnterprisePage() {
@@ -256,11 +257,13 @@ export default function EnterprisePage() {
               app is end-to-end encrypted at the application layer, on top of
               the transport TLS your proxy terminates. So a proxy can decrypt
               and inspect the transport TLS as usual, but it still cannot read
-              the message content inside. One exception: when Owlka holds an
-              action for approval, the short notification text (a headline, the
-              reason, and sometimes the command itself) is sent to our relay
-              without the end-to-end seal, so a proxy that opens TLS can read
-              that text. You do not need to add an inspection
+              the message content inside. The same now applies to the
+              text of approval and alert notifications: from Owlka 0.1.246, with
+              an updated phone app, it is sealed end to end, and the relay,
+              Apple and Google see only a generic notice. A phone that has not
+              been updated gets a generic alert, and older desktop versions
+              still send that short text unsealed, so a proxy that opens TLS
+              could read it. You do not need to add an inspection
               bypass for Owlka. The domains simply need to be reachable, and the
               WebSocket upgrade on <code className="text-text">relay.owlka.com</code>{" "}
               needs to be allowed rather than stripped.
@@ -276,8 +279,8 @@ export default function EnterprisePage() {
               sending device and only opened on the paired device that holds the
               key, so the relay, your proxy, and Owlka itself cannot read the
               conversation. They can see metadata (which devices talked, when,
-              and how much) and the short approval notification text, which is
-              not end-to-end sealed. For the full cryptographic detail, see the{" "}
+              and how much) and, on older versions or phones that have not been updated, the short
+              approval notification text, which is not end-to-end sealed. For the full cryptographic detail, see the{" "}
               <Link
                 href="/security"
                 className="underline hover:text-text transition-colors"

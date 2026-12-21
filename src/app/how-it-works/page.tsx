@@ -111,7 +111,7 @@ const SECTIONS: Section[] = [
       {
         label: "The relay sees scrambled bytes",
         value:
-          "The relay carries sealed packets back and forth. It can see that your phone and computer talked, when, and roughly how much data they exchanged. It cannot see what they said. There is no Owlka-side key that would let it. The one exception is the short approval notification sent to your phone, which crosses the relay unsealed so it can be delivered; the security page explains it.",
+          "The relay carries sealed packets back and forth. It can see that your phone and computer talked, when, and roughly how much data they exchanged. It cannot see what they said. There is no Owlka-side key that would let it. From Owlka 0.1.246, with an updated phone app, approval and alert notification text is sealed too and the relay sees only a generic notice; the security page explains what older versions still send.",
       },
       {
         label: "Keys are handed over at pairing",

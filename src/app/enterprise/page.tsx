@@ -257,7 +257,7 @@ export default function EnterprisePage() {
               app is end-to-end encrypted at the application layer, on top of
               the transport TLS your proxy terminates. So a proxy can decrypt
               and inspect the transport TLS as usual, but it still cannot read
-              the message content inside. The same now applies to the
+              the message content inside. The same will apply to the
               text of approval and alert notifications: Owlka 0.1.246 seals it end
               to end once the phone app is updated too (coming next), and the
               relay, Apple and Google then see only a generic notice. Until

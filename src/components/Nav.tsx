@@ -22,13 +22,20 @@ function ctaTarget(os: DetectedOS): { href: string; download: boolean } {
   return { href: "/download", download: false };
 }
 
-export function Nav() {
+/**
+ * `downloadHref` overrides the header's Download button, for a page about a
+ * different product: on /printerpilot the usual button would hand the visitor
+ * the Owlka installer.
+ */
+export function Nav({ downloadHref }: { downloadHref?: string } = {}) {
   const os = useSyncExternalStore<DetectedOS>(
     subscribeToNothing,
     detectOS,
     serverSnapshot,
   );
-  const cta = ctaTarget(os);
+  const cta = downloadHref
+    ? { href: downloadHref, download: false }
+    : ctaTarget(os);
 
   return (
     <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-bg/75 border-b border-border/60">

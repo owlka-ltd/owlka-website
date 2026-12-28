@@ -30,7 +30,7 @@ type Study = {
   body: string;
   /** Only something that can be checked. Leave it out rather than guess. */
   metric?: string;
-  /** An outside link to the real thing, opened in a new tab. */
+  /** A link to the real thing: a new tab, unless it is a page on this site. */
   link?: { href: string; label: string };
   hue: "mark" | "accent";
   visual: Visual;
@@ -55,6 +55,7 @@ const studies: Study[] = [
     body:
       "Owlka's founder built PrinterPilot with Owlka. It puts CAD design, a slicer built on OrcaSlicer, models from Printables and MakerWorld, and live control of real printers in one iPhone app, with a Mac doing the heavy work. Describe what you want and the AI designs it, finds it or changes the slice settings, then adapts the file to your own printer.",
     metric: "Runs three printers from Sovol, Snapmaker and Bambu Lab.",
+    link: { href: "/printerpilot", label: "Get PrinterPilot or read the code" },
     hue: "accent",
     visual: {
       kind: "gallery",
@@ -233,13 +234,16 @@ export function CaseStudies() {
                       <div className="mt-6">
                         <a
                           href={s.link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          {...(s.link.href.startsWith("/")
+                            ? {}
+                            : { target: "_blank", rel: "noopener noreferrer" })}
                           className="inline-flex items-center justify-center gap-2 min-h-12 py-2 px-7 rounded-pill bg-mark text-surface text-base font-medium hover:opacity-90 transition-all shadow-lg shadow-mark/30 hover:shadow-xl hover:shadow-mark/40 hover:-translate-y-0.5"
                           data-testid="case-study-play-link"
                         >
                           {s.link.label}
-                          <span className="sr-only"> (opens in a new tab)</span>
+                          {!s.link.href.startsWith("/") && (
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          )}
                         </a>
                       </div>
                     )}

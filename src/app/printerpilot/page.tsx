@@ -19,6 +19,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 const TITLE = "PrinterPilot: run your 3D printers from your iPhone";
 const DESCRIPTION =
   "PrinterPilot runs Klipper and Bambu Lab 3D printers from an iPhone, with a Mac or Windows app that keeps the files and does the slicing. How to get a tester link, the desktop app and the code.";
+const SHARE_IMAGE = "/api/og?title=PrinterPilot&subtitle=Run+your+3D+printers+from+your+iPhone";
 const TESTFLIGHT_URL = "https://apps.apple.com/app/testflight/id899247664";
 
 export const metadata: Metadata = {
@@ -32,15 +33,33 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_GB",
+    images: [{ url: SHARE_IMAGE, width: 1200, height: 630, alt: TITLE }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
 };
 
 const SHOTS = [
-  { file: "live-printer", alt: "PrinterPilot showing a printer mid-print, with the live camera, progress, finish time and temperatures" },
-  { file: "printables-search", alt: "Printables open inside PrinterPilot, showing search results with model photos" },
-  { file: "slice-preview", alt: "PrinterPilot's layer preview of a sliced file, with a layer slider" },
-  { file: "adapt-for-printer", alt: "PrinterPilot after adapting a file for a different printer, listing what it changed" },
+  {
+    file: "printers",
+    alt: "PrinterPilot's printer list: a Bambu Lab H3C mid-print with progress and finish time, and a Sovol SV08 Max and a Bambu Lab A1 marked Ready",
+  },
+  {
+    file: "slice-settings",
+    alt: "PrinterPilot's slice settings screen: preset, plate and bed, layer height, walls, infill, supports and brim, above a Slice button",
+  },
+  {
+    file: "layer-preview",
+    alt: "PrinterPilot's layer preview of a sliced display stand, stopped at layer 72 of 200, with a layer slider and line types",
+  },
+  {
+    file: "design-part",
+    alt: "PrinterPilot's design screen: a headphone holder as a 3D model, with the steps that made it and its variables",
+  },
 ];
 
 const BUTTON =
@@ -190,8 +209,9 @@ export default function PrinterPilotPage() {
 
           <Section id="ai" title="The AI features">
             <p>
-              The chat and other AI features run on Claude Code, made by Anthropic. You need your own Claude
-              subscription, and you connect it once in the app. Everything else works without it.
+              The chat and other AI features run on Claude Code, made by Anthropic. Claude Code has to be installed on
+              your computer, and you need your own Claude subscription, which you connect once in the app. Everything
+              else works without it.
             </p>
           </Section>
 

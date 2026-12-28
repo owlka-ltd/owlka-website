@@ -30,7 +30,7 @@ type Study = {
   body: string;
   /** Only something that can be checked. Leave it out rather than guess. */
   metric?: string;
-  /** An outside link to the real thing, opened in a new tab. */
+  /** A link to the real thing: a new tab, unless it is a page on this site. */
   link?: { href: string; label: string };
   hue: "mark" | "accent";
   visual: Visual;
@@ -55,32 +55,33 @@ const studies: Study[] = [
     body:
       "Owlka's founder built PrinterPilot with Owlka. It puts CAD design, a slicer built on OrcaSlicer, models from Printables and MakerWorld, and live control of real printers in one iPhone app, with a Mac doing the heavy work. Describe what you want and the AI designs it, finds it or changes the slice settings, then adapts the file to your own printer.",
     metric: "Runs three printers from Sovol, Snapmaker and Bambu Lab.",
+    link: { href: "/printerpilot", label: "See PrinterPilot" },
     hue: "accent",
     visual: {
       kind: "gallery",
       frame: "phone",
       shots: [
         {
-          src: "/screenshots/printerpilot/live-printer.webp",
-          alt: "PrinterPilot showing a Sovol SV08 Max mid-print: the live camera, 71% progress, layer 21 of 67, the finish time and nozzle and bed temperatures",
+          src: "/screenshots/printerpilot/printers.webp",
+          alt: "PrinterPilot's printer list: a Bambu Lab H3C mid-print with progress and finish time, and a Sovol SV08 Max and a Bambu Lab A1 marked Ready",
           width: 603,
           height: 1311,
         },
         {
-          src: "/screenshots/printerpilot/printables-search.webp",
-          alt: "Printables open inside PrinterPilot, showing search results for flexi dragon with model photos",
+          src: "/screenshots/printerpilot/slice-settings.webp",
+          alt: "PrinterPilot's slice settings screen: preset, plate and bed, layer height, walls, infill, supports and brim, above a Slice button",
           width: 603,
           height: 1311,
         },
         {
-          src: "/screenshots/printerpilot/slice-preview.webp",
-          alt: "PrinterPilot's layer preview of a sliced file: four dragons on the build plate, with a layer slider and how much of each line type the print uses",
+          src: "/screenshots/printerpilot/layer-preview.webp",
+          alt: "PrinterPilot's layer preview of a sliced display stand, stopped at layer 72 of 200, with a layer slider and line types",
           width: 603,
           height: 1311,
         },
         {
-          src: "/screenshots/printerpilot/adapt-for-printer.webp",
-          alt: "PrinterPilot after adapting a Bambu Lab A1 file for a Snapmaker U1, listing what it changed, with Ask why underneath",
+          src: "/screenshots/printerpilot/design-part.webp",
+          alt: "PrinterPilot's design screen: a headphone holder as a 3D model, with the steps that made it and its variables",
           width: 603,
           height: 1311,
         },
@@ -233,13 +234,16 @@ export function CaseStudies() {
                       <div className="mt-6">
                         <a
                           href={s.link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          {...(s.link.href.startsWith("/")
+                            ? {}
+                            : { target: "_blank", rel: "noopener noreferrer" })}
                           className="inline-flex items-center justify-center gap-2 min-h-12 py-2 px-7 rounded-pill bg-mark text-surface text-base font-medium hover:opacity-90 transition-all shadow-lg shadow-mark/30 hover:shadow-xl hover:shadow-mark/40 hover:-translate-y-0.5"
                           data-testid="case-study-play-link"
                         >
                           {s.link.label}
-                          <span className="sr-only"> (opens in a new tab)</span>
+                          {!s.link.href.startsWith("/") && (
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          )}
                         </a>
                       </div>
                     )}

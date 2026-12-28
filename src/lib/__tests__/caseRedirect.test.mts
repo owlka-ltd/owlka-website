@@ -9,7 +9,7 @@ import { lowercaseRedirectPath, PAGE_SEGMENTS } from "../caseRedirect.ts";
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "app");
 
 // A top-level segment counts if a page.tsx exists anywhere beneath it
-// (/printerpilot has no page of its own, only /printerpilot/source).
+// (so a folder with only nested pages still counts).
 function hasPage(dir: string): boolean {
   if (existsSync(join(dir, "page.tsx"))) return true;
   return readdirSync(dir, { withFileTypes: true }).some(

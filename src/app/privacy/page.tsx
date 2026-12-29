@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Owlka handles your data. Plain English. Last updated 2026-12-20.",
+    "How Owlka handles your data. Plain English. Last updated 2026-12-29.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
               Privacy Policy
             </h1>
-            <p className="mt-4 text-sm text-muted">Last updated 2026-12-20</p>
+            <p className="mt-4 text-sm text-muted">Last updated 2026-12-29</p>
           </header>
 
           <div className="prose prose-neutral max-w-none text-text/85 leading-relaxed space-y-8">
@@ -675,8 +675,12 @@ export default function PrivacyPage() {
                 </li>
               </ul>
               <p className="mt-3">
-                Deletion always takes effect on your device even if a server
-                step is briefly unreachable. If the in-app flow is unavailable,
+                If our server cannot be reached, nothing is deleted, either on
+                your phone or on our server, and you can try again. If your
+                sign-in with our server has expired or is not accepted, nothing
+                is deleted until you sign in again. On iPhone you can instead
+                choose to remove the data from that phone only, which leaves
+                your account on our server. If the in-app flow is unavailable,
                 you can also email{" "}
                 <Link
                   href="mailto:support@owlka.com"

@@ -108,7 +108,8 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong>Connection health from the desktop app. On by
-                  default.</strong> The Owlka app on your Mac or Windows PC
+                  default.</strong>{" "}
+                  The Owlka app on your Mac or Windows PC
                   sends our relay a small health report when it starts, when
                   its connection to the relay connects, drops or fails, after
                   the computer wakes from sleep, and otherwise every 30 minutes.
@@ -137,7 +138,8 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong>Crash and diagnostic reports, opt-in and off by
-                  default.</strong> If you turn on &ldquo;Share
+                  default.</strong>{" "}
+                  If you turn on &ldquo;Share
                   diagnostics&rdquo; in Settings, Owlka will upload crash and
                   hang reports and a redacted debug log to our relay so we can
                   fix bugs. This is off unless you switch it on. Separately, so
@@ -197,7 +199,8 @@ export default function PrivacyPage() {
                   cannot read them.
                 </li>
                 <li>
-                  <strong>Speech audio.</strong> Owlka does not transcribe
+                  <strong>Speech audio.</strong>{" "}
+                  Owlka does not transcribe
                   speech on your device. If you use Owlka&rsquo;s microphone
                   button, the recording is sent to ElevenLabs and transcribed
                   there. This is possible only once you have added your own
@@ -218,7 +221,8 @@ export default function PrivacyPage() {
                   permission, so there is nothing to collect, send, or store.
                 </li>
                 <li>
-                  <strong>Your Anthropic login.</strong> Owlka never sees,
+                  <strong>Your Anthropic login.</strong>{" "}
+                  Owlka never sees,
                   copies, or stores your Claude login. It lives where the
                   Claude desktop tools put it on your machine, under your
                   operating system&rsquo;s user permissions.
@@ -394,7 +398,8 @@ export default function PrivacyPage() {
                     <strong>Jam.</strong> Claude can read your bug reports with their logs, network requests, screenshots and video, and can comment on, update, organise and delete them, and create recording links.
                   </li>
                   <li>
-                    <strong>Egnyte.</strong> Claude can read your folders, files and comments, and ask Egnyte&rsquo;s own AI assistant about them, and can upload files, create folders, add comments and file details, and create share links.
+                    <strong>Egnyte.</strong>{" "}
+                    Claude can read your folders, files and comments, and ask Egnyte&rsquo;s own AI assistant about them, and can upload files, create folders, add comments and file details, and create share links.
                   </li>
                   <li>
                     <strong>Your own service (Add your own).</strong> Claude can read whatever that service offers, and can do whatever that service allows, on your behalf.
@@ -440,7 +445,8 @@ export default function PrivacyPage() {
               <ul className="list-disc pl-6 space-y-2 mt-3">
                 <li>
                   <strong>Anything that is simply a file on the desktop is
-                  shared by everyone who uses that desktop.</strong> Claude runs
+                  shared by everyone who uses that desktop.</strong>{" "}
+                  Claude runs
                   on your computer as your computer&rsquo;s user. Your projects,
                   your code, your Claude configuration, and Claude&rsquo;s own
                   memory and skills are ordinary files under your operating
@@ -498,7 +504,8 @@ export default function PrivacyPage() {
                   tokens, session tokens). It cannot read packet contents.
                 </li>
                 <li>
-                  <strong>ElevenLabs.</strong> Only if you have added your own
+                  <strong>ElevenLabs.</strong>{" "}
+                  Only if you have added your own
                   ElevenLabs API key on your desktop. Your desktop then uses
                   ElevenLabs to transcribe what you say and to speak replies
                   aloud; the key stays on your desktop. Your audio reaches
@@ -577,7 +584,8 @@ export default function PrivacyPage() {
                   Older ones are dropped as new ones arrive.
                 </li>
                 <li>
-                  <strong>Diagnostic log uploads: 30 days.</strong> This covers
+                  <strong>Diagnostic log uploads: 30 days.</strong>{" "}
+                  This covers
                   both the ones you send by switching on &ldquo;Share
                   diagnostics&rdquo; and the one-off copies our support team
                   asks for.

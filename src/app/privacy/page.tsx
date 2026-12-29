@@ -633,10 +633,10 @@ export default function PrivacyPage() {
                   each device, and when we first and last saw
                   it, are not on that timer. We delete them
                   when you delete the account the device
-                  belongs to. For a device that is not signed
-                  in, or that you have removed from your
-                  account, we currently keep them with no set
-                  end date.
+                  belongs to. For a device that is not signed in, or that you
+                  have removed from your account, we delete them once it has
+                  not connected for 90 days. Copies in our encrypted backups
+                  expire with those backups.
                 </li>
                 <li>
                   <strong>Connection health reports from the desktop app: 30 days.</strong>

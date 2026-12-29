@@ -675,13 +675,15 @@ export default function PrivacyPage() {
                 </li>
               </ul>
               <p className="mt-3">
-                If our server cannot be reached, nothing is deleted, either on
-                your phone or on our server, and you can try again. If your
-                sign-in with our server has expired or is not accepted, nothing
-                is deleted until you sign in again. On iPhone you can instead
-                choose to remove the data from that phone only, which leaves
-                your account on our server. If the in-app flow is unavailable,
-                you can also email{" "}
+                If the app cannot confirm the deletion with our server, it keeps
+                the data on your phone and tells you, so you can try again.
+                Some or all of your records on our server may already have been
+                removed by then. If your sign-in with our server has expired,
+                the app asks you to sign in again before anything is deleted.
+                On iPhone it then also offers to remove the data from that phone
+                only, which does not delete your account. If you are not sure
+                your account was deleted, email us and we will check. If the
+                in-app flow is unavailable, email{" "}
                 <Link
                   href="mailto:support@owlka.com"
                   className="text-mark hover:underline"

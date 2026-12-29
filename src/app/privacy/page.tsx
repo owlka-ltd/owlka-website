@@ -84,7 +84,8 @@ export default function PrivacyPage() {
                   set up on a device, it makes a random identifier and a public
                   key for that device. We use these to route encrypted packets
                   to the right device. They are random and are not derived from
-                  your name or your Apple ID.
+                  your name or your Apple ID. If you sign in, we store them with
+                  your account, so they can be linked to you.
                 </li>
                 <li>
                   <strong>Usage analytics. On by default, in every version of
@@ -141,11 +142,17 @@ export default function PrivacyPage() {
                   hang reports and a redacted debug log to our relay so we can
                   fix bugs. This is off unless you switch it on. Separately, so
                   we can help when you report a specific problem, our support
-                  team can request a one-off pull of your redacted debug log
-                  from your device; that log is scrubbed of message content by
-                  the operating system&rsquo;s logging privacy rules and never
-                  contains your message text, file contents, or tool output.
-                  You can see and control the diagnostics setting in Settings.
+                  team can ask for a one-off copy of your redacted debug log.
+                  The released phone apps send it only while &ldquo;Share
+                  diagnostics&rdquo; is on; test versions of the phone apps send
+                  it either way. The Mac and Windows app sends it when we ask,
+                  even if the setting is off. On a phone, message content is
+                  scrubbed from the log by the operating system&rsquo;s logging
+                  privacy rules; on a computer, the app removes everything except
+                  its own status lines and crash details before sending. The log
+                  never contains your message text, file contents, or tool
+                  output. You can see and control the diagnostics setting in
+                  Settings.
                 </li>
                 <li>
                   <strong>Connection metadata.</strong> Our encrypted relay
@@ -155,9 +162,14 @@ export default function PrivacyPage() {
                   arguments, and tool output are end-to-end encrypted and never
                   visible to us. What we record is: the public-key identifiers
                   of the devices currently connecting (keys each device made for
-                  itself when Owlka was set up, never your name or your Apple ID),
-                  the IP address of each connection, the byte size of each
-                  sealed packet, and the timing of packets. We use this for
+                  itself when Owlka was set up; they do not contain your name or
+                  your Apple ID, but if you sign in they are linked to your
+                  account, so this data can be linked to you), the IP address of
+                  each connection, the app version and build, the operating
+                  system and its version, the device model, the network type
+                  (such as Wi-Fi or mobile), a random per-install identifier
+                  from computers, the byte size of each sealed packet, and the
+                  timing of packets. We use this for
                   service reliability, load measurement, and abuse detection.
                 </li>
                 <li>
@@ -567,12 +579,15 @@ export default function PrivacyPage() {
                 <li>
                   <strong>Diagnostic log uploads: 30 days.</strong> This covers
                   both the ones you send by switching on &ldquo;Share
-                  diagnostics&rdquo; and the one-off pulls you agree to when you
-                  report a problem.
+                  diagnostics&rdquo; and the one-off copies our support team
+                  asks for.
                 </li>
                 <li>
                   <strong>Connection metadata (device public-key identifiers, IP
-                  address, packet size, timing): 90 days.</strong>
+                  address, packet size, timing): 90 days.</strong> The latest
+                  app version, operating system and device model of each device
+                  are not on that timer: we keep them until you delete your
+                  account.
                 </li>
                 <li>
                   <strong>Relay server logs: 14 days.</strong>

@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Owlka handles your data. Plain English. Last updated 2026-12-20.",
+    "How Owlka handles your data. Plain English. Last updated 2026-12-29.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
               Privacy Policy
             </h1>
-            <p className="mt-4 text-sm text-muted">Last updated 2026-12-20</p>
+            <p className="mt-4 text-sm text-muted">Last updated 2026-12-29</p>
           </header>
 
           <div className="prose prose-neutral max-w-none text-text/85 leading-relaxed space-y-8">
@@ -513,7 +513,9 @@ export default function PrivacyPage() {
               owlka-relay: diag.rs (30 day diagnostics sweep), telemetry.rs
               (90 day ui_events sweep, 30 day desktop_health sweep), admin.rs (90 day events sweep,
               OWLKA_METRICS_RETENTION_DAYS), logging.rs (14 day log rotation
-              sweep), parking.rs (31 day PARK_MAX_AGE).
+              sweep), parking.rs (31 day PARK_MAX_AGE). The deleted sign-in
+              code: deletion_receipts.rs (14 days rounded up to a whole day,
+              hourly sweep; owlka-relay #122, publish only once deployed).
 
               2026-08-01: the two rows that were commitments rather than
               descriptions have been corrected to describe what the code
@@ -549,7 +551,12 @@ export default function PrivacyPage() {
                   database straight away. We also take encrypted backups of that
                   database and keep them for up to about 30 days, so a deleted
                   account can persist in a backup for up to that long before the
-                  backup itself expires.
+                  backup itself expires. After you delete your account, we keep
+                  a scrambled code for each sign-in it had, for up to 15 days,
+                  so that we can answer correctly if your phone asks again. The
+                  code does not contain your name, email or account number.
+                  Copies of it in our encrypted backups expire with those
+                  backups.
                 </li>
                 <li>
                   <strong>Device pairing identifiers: until you unpair or delete

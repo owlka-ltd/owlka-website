@@ -58,7 +58,7 @@ You agree not to use the Service, and not to permit anyone else to use the Servi
 - probe, scan, penetration-test, or otherwise test the vulnerability of the Service without our prior written permission;
 - impersonate any person or entity, or misrepresent your affiliation with any person or entity;
 - send unsolicited bulk messages, advertising, or spam through any function of the Service;
-- use the relay or accounts we run to operate your own service, or harvest other people's content;
+- use the relay or accounts we run to operate a competing service, or harvest other people's content;
 - use the Service to build, deploy, or operate weapons systems, surveillance tooling intended to harm individuals or communities, or any application prohibited by the usage policy of Anthropic or any other upstream model provider;
 - use the Service in violation of US, UK, EU, or other applicable export-control, sanctions, or anti-money-laundering laws.
 

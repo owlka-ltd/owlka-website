@@ -560,7 +560,7 @@ export default function PrivacyPage() {
               OWLKA_METRICS_RETENTION_DAYS), logging.rs (14 day log rotation
               sweep), parking.rs (31 day PARK_MAX_AGE). The deleted sign-in
               code: deletion_receipts.rs (14 days rounded up to a whole day,
-              hourly sweep; owlka-relay #122, publish only once deployed).
+              hourly sweep; owlka-relay #122 and #123, publish only once deployed).
 
               2026-08-01: the two rows that were commitments rather than
               descriptions have been corrected to describe what the code
@@ -633,10 +633,12 @@ export default function PrivacyPage() {
                   each device, and when we first and last saw
                   it, are not on that timer. We delete them
                   when you delete the account the device
-                  belongs to. For a device that is not signed in, or that you
-                  have removed from your account, we delete them once it has
-                  not connected for 90 days. Copies in our encrypted backups
-                  expire with those backups.
+                  belongs to. For a device that has never been signed in, or
+                  that you have removed from your account, we delete them once
+                  it has not connected for 90 days, unless we have marked it
+                  by hand as a test device or a real one. Logging out does not
+                  remove a device from your account. Copies in our encrypted
+                  backups expire with those backups.
                 </li>
                 <li>
                   <strong>Connection health reports from the desktop app: 30 days.</strong>

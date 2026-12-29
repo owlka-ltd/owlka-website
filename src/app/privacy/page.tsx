@@ -803,11 +803,11 @@ export default function PrivacyPage() {
                 <li>
                   <strong>Consent.</strong>{" "} Crash and diagnostics reporting is
                   off everywhere until you switch it on, and
-                  is processed on your consent. The exception
-                  is a one-off copy of the computer
-                  app&rsquo;s log that our support team asks
-                  for, which is sent even with the setting
-                  off. Usage analytics works differently, and
+                  is processed on your consent. The exceptions are one-off
+                  copies of a log that our support team asks for: from the
+                  computer app, and from test versions of the phone apps,
+                  which are sent even with the setting off. Usage analytics
+                  works differently, and
                   we
                   will not claim consent where we do not have it: every version
                   of the app starts with usage analytics switched on, so for

@@ -34,7 +34,7 @@ async function loadTerms(): Promise<{ text: string; sha256: string }> {
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of Owlka. As-is software, UK law. Last updated 2026-09-03.",
+    "The terms that govern your use of Owlka. As-is software, UK law. Last updated 2026-12-29.",
   alternates: { canonical: "/terms" },
 };
 

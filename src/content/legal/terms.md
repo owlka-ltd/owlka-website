@@ -1,8 +1,8 @@
 # Terms of Service
 
-**Version:** 2.0
-**Effective date:** 2026-05-23
-**Last updated:** 2026-09-03
+**Version:** 2.1
+**Effective date:** 2026-12-29
+**Last updated:** 2026-12-29
 
 These Terms of Service (the "Terms") form a legal agreement between you ("you", "your") and Owlka ("Owlka", "we", "us", "our"). They govern your access to and use of the Owlka iPhone app, the Owlka desktop app for macOS, the owlka.com website, the encrypted relay that links the apps, and any other software, services, or content we make available (together, the "Service").
 
@@ -26,7 +26,9 @@ The software is new and still developing. It may contain bugs, errors, and secur
 
 Subject to your continued compliance with these Terms, Owlka grants you a personal, limited, revocable, non-exclusive, non-transferable, non-sublicensable licence to install and use the Owlka apps on devices that you own or control, solely for your personal or internal business use. This licence ends automatically if you breach these Terms.
 
-You may not, and you may not allow any third party to:
+Some of our software is published as open source. That code is covered by the open-source licence that comes with it, and nothing in these Terms limits the rights that licence gives you. These Terms still cover the services we run, such as the relay, accounts and website, and our names, logos and icons.
+
+Except for code we publish under an open-source licence, you may not, and you may not allow any third party to:
 
 - copy, modify, translate, or create derivative works of the Service, except as expressly permitted by these Terms or by mandatory law;
 - reverse-engineer, decompile, disassemble, or otherwise attempt to derive source code, algorithms, or non-public protocols of the Service, except to the limited extent that mandatory law expressly permits and only after first asking us in writing for the information you need;
@@ -56,7 +58,7 @@ You agree not to use the Service, and not to permit anyone else to use the Servi
 - probe, scan, penetration-test, or otherwise test the vulnerability of the Service without our prior written permission;
 - impersonate any person or entity, or misrepresent your affiliation with any person or entity;
 - send unsolicited bulk messages, advertising, or spam through any function of the Service;
-- use the Service to operate a competing service, including by scraping our pages, reverse-engineering our protocols, or harvesting user content;
+- use the relay or accounts we run to operate your own service, or harvest other people's content;
 - use the Service to build, deploy, or operate weapons systems, surveillance tooling intended to harm individuals or communities, or any application prohibited by the usage policy of Anthropic or any other upstream model provider;
 - use the Service in violation of US, UK, EU, or other applicable export-control, sanctions, or anti-money-laundering laws.
 

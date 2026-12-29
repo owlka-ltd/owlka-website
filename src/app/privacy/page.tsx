@@ -51,7 +51,11 @@ export default function PrivacyPage() {
                 Owlka wraps your own Claude subscription on your desktop. Owlka
                 does not resell Anthropic. You bring your own Claude Pro or Max
                 subscription, and your desktop talks to Anthropic directly
-                under your own login. We never see your Claude traffic.
+                under your own login. We never see the Claude
+                traffic between your computer and Anthropic.
+                Some of your content can reach us in a
+                computer&rsquo;s diagnostic log, described
+                below.
               </p>
               <p className="mt-4">
                 To keep your account and to send you notifications, we do hold
@@ -148,12 +152,21 @@ export default function PrivacyPage() {
                   The released phone apps send it only while &ldquo;Share
                   diagnostics&rdquo; is on; test versions of the phone apps send
                   it either way. The Mac and Windows app sends it when we ask,
-                  even if the setting is off. On a phone, message content is
-                  scrubbed from the log by the operating system&rsquo;s logging
-                  privacy rules; on a computer, the app removes everything except
-                  its own status lines and crash details before sending. The log
-                  never contains your message text, file contents, or tool
-                  output. You can see and control the diagnostics setting in
+                  even if the setting is off. On a phone,
+                  message content is scrubbed from the log by
+                  the operating system&rsquo;s logging privacy
+                  rules. On a computer, the app removes other
+                  programs&rsquo; output and keeps its own
+                  status lines and crash details, but those
+                  status lines are not fully scrubbed. The
+                  phone log never contains your message text,
+                  file contents, or tool output. The
+                  computer&rsquo;s status lines can sometimes
+                  include your content, such as a message the
+                  app could not save, a line from
+                  Claude&rsquo;s reply, a suggested tab title
+                  or the text of an approval. You can see and
+                  control the diagnostics setting in
                   Settings.
                 </li>
                 <li>
@@ -161,8 +174,10 @@ export default function PrivacyPage() {
                   records connection metadata so we can keep the service
                   running and measure load on it. The relay cannot decrypt
                   sealed packets. Message contents, file contents, tool
-                  arguments, and tool output are end-to-end encrypted and never
-                  visible to us. What we record is: the public-key identifiers
+                  arguments, and tool output are end-to-end
+                  encrypted between your devices, so the relay
+                  cannot see them. What we record is: the
+                  public-key identifiers
                   of the devices currently connecting (keys each device made for
                   itself when Owlka was set up; they do not contain your name or
                   your Apple ID, but if you sign in they are linked to your
@@ -193,10 +208,13 @@ export default function PrivacyPage() {
               </h2>
               <ul className="list-disc pl-6 space-y-2 mt-3">
                 <li>
-                  <strong>Message content.</strong> Every message between your
+                  <strong>Message content.</strong>{" "} Every message between your
                   phone and your desktop is end-to-end encrypted with keys that
-                  only your devices hold. The relay carries sealed bytes. We
-                  cannot read them.
+                  only your devices hold. The relay carries
+                  sealed bytes. The relay cannot read them. A
+                  computer&rsquo;s diagnostic log, described
+                  above, can sometimes include some of this
+                  content.
                 </li>
                 <li>
                   <strong>Speech audio.</strong>{" "}
@@ -228,9 +246,11 @@ export default function PrivacyPage() {
                   operating system&rsquo;s user permissions.
                 </li>
                 <li>
-                  <strong>Your code, files, or project memory.</strong> All of
-                  that lives on your own desktop. We never copy any of it to a
-                  server.
+                  <strong>Your code, files, or project memory.</strong>{" "} All of
+                  that lives on your own desktop. We do not
+                  copy it to a server, apart from what a
+                  computer&rsquo;s diagnostic log, described
+                  above, can sometimes include.
                 </li>
                 <li>
                   <strong>Third-party advertising or tracking pixels.</strong>{" "}
@@ -399,7 +419,11 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Egnyte.</strong>{" "}
-                    Claude can read your folders, files and comments, and ask Egnyte&rsquo;s own AI assistant about them, and can upload files, create folders, add comments and file details, and create share links.
+                    Claude can read your folders, files and
+                    comments, and ask Egnyte&rsquo;s own AI
+                    assistant about them, and can upload
+                    files, create folders, add comments and
+                    file details, and create share links.
                   </li>
                   <li>
                     <strong>Your own service (Add your own).</strong> Claude can read whatever that service offers, and can do whatever that service allows, on your behalf.
@@ -520,8 +544,9 @@ export default function PrivacyPage() {
                   <strong>Your chosen Claude subscription.</strong> Your desktop
                   talks to Anthropic directly under your own Anthropic account.
                   Your usage is governed by your own agreement with Anthropic.
-                  Anthropic is not an Owlka sub-processor, because none of your
-                  Claude traffic ever passes through us.
+                  Anthropic is not an Owlka sub-processor,
+                  because your computer talks to Anthropic
+                  directly, not through us.
                 </li>
               </ul>
             </section>
@@ -530,7 +555,8 @@ export default function PrivacyPage() {
               Retention periods below are the ones the relay actually enforces
               in code, not aspirations. Verified 2026-07-25 against
               owlka-relay: diag.rs (30 day diagnostics sweep), telemetry.rs
-              (90 day ui_events sweep, 30 day desktop_health sweep), admin.rs (90 day events sweep,
+              (90 day ui_events sweep, 30 day desktop_health
+              sweep), admin.rs (90 day events sweep,
               OWLKA_METRICS_RETENTION_DAYS), logging.rs (14 day log rotation
               sweep), parking.rs (31 day PARK_MAX_AGE).
 
@@ -571,9 +597,11 @@ export default function PrivacyPage() {
                   backup itself expires.
                 </li>
                 <li>
-                  <strong>Device pairing identifiers: until you unpair or delete
-                  your account.</strong> Re-pairing generates new ones and the
-                  old ones stop being used.
+                  <strong>Device pairing identifiers: used until you unpair or delete your account.</strong> Re-pairing generates new ones and the
+                  old ones stop being used. Some records that
+                  mention an old identifier last longer, as
+                  the connection metadata entry below
+                  explains.
                 </li>
                 <li>
                   <strong>Usage analytics events: 90 days.</strong> Deleted
@@ -592,10 +620,25 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong>Connection metadata (device public-key identifiers, IP
-                  address, packet size, timing): 90 days.</strong> The latest
-                  app version, operating system and device model of each device
-                  are not on that timer: we keep them until you delete your
-                  account.
+                  address, packet size, timing): 90
+                  days.</strong> The latest app version and
+                  build, operating system and device model of
+                  each device, and when we first and last saw
+                  it, are not on that timer. We delete them
+                  when you delete the account the device
+                  belongs to. For a device that is not signed
+                  in, or that you have removed from your
+                  account, we currently keep them with no set
+                  end date.
+                </li>
+                <li>
+                  <strong>Connection health reports from the desktop app: 30 days.</strong>
+                </li>
+                <li>
+                  <strong>Older health reports: no set end date.</strong>{" "}
+                  Earlier versions of the desktop app sent a health report only if you
+                  switched it on. We keep the latest 14 for each install until you
+                  delete your account.
                 </li>
                 <li>
                   <strong>Relay server logs: 14 days.</strong>
@@ -667,7 +710,9 @@ export default function PrivacyPage() {
                   support@owlka.com
                 </Link>
                 . Your conversations, code, and memory are not part of any of
-                this: they never leave your own devices.
+                this: they stay on your own devices, apart from
+                what a diagnostic log, described above, can
+                sometimes include.
               </p>
             </section>
 
@@ -756,9 +801,14 @@ export default function PrivacyPage() {
                   on, described in the next bullet.
                 </li>
                 <li>
-                  <strong>Consent.</strong> Crash and diagnostics reporting is
-                  off everywhere until you switch it on, and is processed only
-                  on your consent. Usage analytics works differently, and we
+                  <strong>Consent.</strong>{" "} Crash and diagnostics reporting is
+                  off everywhere until you switch it on, and
+                  is processed on your consent. The exception
+                  is a one-off copy of the computer
+                  app&rsquo;s log that our support team asks
+                  for, which is sent even with the setting
+                  off. Usage analytics works differently, and
+                  we
                   will not claim consent where we do not have it: every version
                   of the app starts with usage analytics switched on, so for
                   anyone who has not switched it off we are relying on our
